@@ -7,3 +7,4 @@ assets/uploads/news/*
 *.log
 .DS_Store
 Thumbs.db
+database/*.sqlite
