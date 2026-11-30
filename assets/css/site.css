@@ -1,0 +1,527 @@
+/*
+  Perumda Air Minum Tirta Sukapura — Site Layer
+  Extends Taste Skill 2.5.1 system.css strictly using the dealt palette and rhythm tokens.
+  Never overrides system.css buttons, hover lifts, nav mechanics, or section screen rules on index.php.
+*/
+
+/* Official horizontal logo inside nav--split and footer */
+.nav__logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+@media (max-width: 1023px) {
+  .nav__logo-img { height: 26px; }
+}
+@media (max-width: 639px) {
+  .nav__logo-img { height: 22px; max-width: 140px; object-fit: contain; }
+}
+@media (max-width: 379px) {
+  .nav__logo-img { height: 18px; max-width: 108px; }
+  .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; font-size: 13px; }
+}
+
+/* Split feature photograph (matches 6/6 split column height on desktop, clean 4:3 on tablet/phone) */
+.split-photo {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: min(600px, var(--ly-fit));
+  background: var(--surface);
+}
+.split-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1023px) {
+  .split-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: var(--s-5);
+  }
+}
+@media (max-width: 639px) {
+  .split-photo {
+    aspect-ratio: 16 / 10;
+    margin-top: var(--s-4);
+  }
+}
+
+/* Ensure long URLs inside FAQ wrap cleanly at 320px */
+.faq p,
+.faq h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Interactive linked rows (homepage services & newsroom) */
+.rows__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-1) var(--s-5);
+  align-items: baseline;
+  color: inherit;
+}
+.rows__link:hover .rows__name {
+  color: var(--action);
+}
+.rows__link .rows__sub {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: var(--t-small);
+  line-height: 1.5;
+  max-width: 56ch;
+}
+.rows__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+}
+.rows__tag {
+  color: var(--accent);
+}
+.rows__tag--alert {
+  color: color-mix(in oklab, #b45309 80%, var(--ink));
+}
+.rows > li:has(> .rows__link) {
+  display: block;
+  padding-block: var(--s-4);
+}
+.rows > li:first-child:has(> .rows__link) {
+  padding-top: 0;
+}
+.rows__action {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+/* Compact split helpers */
+.stack-2 { display: grid; gap: var(--s-2); }
+.stack-3 { display: grid; gap: var(--s-3); }
+.stack-4 { display: grid; gap: var(--s-4); }
+.stack-5 { display: grid; gap: var(--s-5); }
+.stack-6 { display: grid; gap: var(--s-6); }
+.stack-7 { display: grid; gap: var(--s-7); }
+
+/* Homepage newsroom list spacing */
+.news-list > li {
+  display: block;
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.news-list > li:first-child {
+  padding-top: 0;
+}
+.news-item-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2) var(--s-6);
+  align-items: baseline;
+}
+.news-item-link h3 {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: var(--t-card);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color var(--dur) var(--ease);
+}
+.news-item-link:hover h3 {
+  color: var(--action);
+}
+.news-item-link p {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  max-width: 62ch;
+}
+.news-item-date {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--t-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .news-item-link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+  }
+  .news-item-date {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* Homepage visual service strip & clean newsroom metrics */
+.quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-top: auto;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 1023px) {
+  .quick-strip {
+    margin-top: var(--s-6);
+    justify-content: flex-start;
+  }
+}
+.news-list--clean > li {
+  padding-block: var(--s-5);
+}
+.news-list--clean .news-item-link h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(20px, 0.8vw + 16px, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.home-metrics {
+  margin-top: auto;
+  padding-top: var(--s-6);
+}
+@media (max-width: 639px) {
+  .home-metrics {
+    margin-top: var(--s-6);
+  }
+}
+
+/* Tablet & phone rhythm helpers for homepage sections */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #layanan { --h: 1; }
+  #berita { --h: 1; }
+}
+@media (max-width: 639px) {
+  #layanan .section-head,
+  #berita .section-head { margin-bottom: var(--s-4); }
+  #berita .news-list--clean > li { padding-block: var(--s-3); }
+}
+
+/* ============================================================================
+   INNER PAGES: Clean Architectural Flow (same Taste Skill grid, tokens & type)
+   ============================================================================ */
+main > section.section--flow {
+  height: auto;
+  min-height: 0;
+  padding-block: var(--s-9) var(--s-9);
+}
+main > section.section--flow > .wrap {
+  height: auto;
+}
+main > section.inner-hero {
+  height: auto;
+  min-height: 0;
+  padding: calc(var(--nav) + var(--s-8)) 0 var(--s-8);
+  border-bottom: 1px solid var(--line);
+}
+main > section.inner-hero > .wrap {
+  height: auto;
+  display: grid;
+  gap: var(--s-5);
+}
+@media (max-width: 639px) {
+  main > section.section--flow {
+    min-height: 0;
+    padding-block: var(--s-7) var(--s-7);
+  }
+  main > section.inner-hero {
+    min-height: 0;
+    padding: calc(var(--nav) + var(--s-6)) 0 var(--s-6);
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.breadcrumb a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inner-hero__title {
+  font-size: clamp(32px, 2.4vw + 22px, 56px);
+  line-height: 1.06;
+  max-width: 24ch;
+}
+.inner-hero__lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* Anchor jump links & filter bar */
+.anchor-strip,
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  align-items: center;
+}
+.anchor-chip,
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.anchor-chip:hover,
+.filter-btn:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+@media (max-width: 639px) {
+  .anchor-chip,
+  .filter-btn { min-height: 44px; }
+}
+
+/* Data tables (water sources & service coverage) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid var(--line-strong);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--t-body);
+  font-variant-numeric: tabular-nums;
+}
+.data-table th {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--t-label);
+  font-weight: 500;
+  color: var(--muted);
+}
+.data-table td {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.data-table th.is-num,
+.data-table td.is-num {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+.meter-bar {
+  width: 100%;
+  min-width: 120px;
+  height: 6px;
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.meter-bar__fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* Official document / infographic preview button */
+.doc-trigger {
+  display: block;
+  width: 100%;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--dur) var(--ease);
+}
+.doc-trigger:hover {
+  border-color: var(--ink);
+}
+.doc-trigger img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: var(--r-sm);
+}
+
+/* Tariff simulator */
+.sim-range {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  display: grid;
+  gap: var(--s-5);
+}
+
+/* News & gallery grids on inner pages */
+.article-prose {
+  max-width: 66ch;
+  display: grid;
+  gap: var(--s-6);
+}
+.article-prose h2 {
+  font-size: var(--t-h3);
+  line-height: 1.25;
+}
+.article-prose p {
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--ink);
+}
+.summary-box {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: var(--s-5);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.summary-box ul {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: var(--s-5);
+  list-style: disc;
+}
+
+/* Search bar on berita.php */
+.search-input {
+  width: 100%;
+  max-width: 360px;
+  height: var(--btn-h);
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-btn);
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.4 var(--font-text);
+}
+
+/* Map embed on kontak.php */
+.map-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Contact form feedback */
+.form-feedback {
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.form-feedback.is-error {
+  border-color: color-mix(in oklab, #d92d20 72%, var(--ink));
+  color: color-mix(in oklab, #d92d20 72%, var(--ink));
+}
+
+/* Accessible global lightbox modal for official infographics */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgb(6 28 32 / 0.88);
+  display: grid;
+  place-items: center;
+  padding: var(--s-5);
+}
+.lightbox__inner {
+  width: min(100%, 1040px);
+  display: grid;
+  gap: var(--s-3);
+  justify-items: center;
+}
+.lightbox__close {
+  justify-self: end;
+}
+.lightbox__img {
+  max-height: 80vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: var(--r-md);
+  background: #ffffff;
+}
+.lightbox__caption {
+  color: #f7f9f8;
+  font-size: var(--t-small);
+  text-align: center;
+  max-width: 60ch;
+}
+
+/* Screen-reader helper */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scroll anchor offset for inner pages under fixed nav */
+[id] {
+  scroll-margin-top: calc(var(--nav) + var(--s-5));
+}

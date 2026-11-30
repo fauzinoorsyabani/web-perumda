@@ -1,0 +1,255 @@
+{
+ "start": "2026-11-29T05:58:51.053Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-11-29T06:19:47.063Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T13:14:55.580Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "_preview.html",
+  "dir": "D:\\Code\\web-perumda",
+  "kind": "service",
+  "start": "2026-11-29T05:58:51.053Z",
+  "by": "start.mjs",
+  "url": null,
+  "category": "Layanan air minum bersih",
+  "primary": "Cek tagihan air"
+ },
+ "manual": true,
+ "roundKey": "b073aef432fa0683:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a3a29a944850eb9a",
+ "page": "_preview.html",
+ "found": {
+  "fails": [],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#komitmen > div.wrap > p.mo-wh__text \"Berawal dari 80 pelanggan di Mata Air Ci\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#aliran-air \"Sumber air bersih Tasikmalaya Tiga tahap\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#aliran-air > div.wrap.mo-ph \"Sumber air bersih Tasikmalaya Tiga tahap\"",
+    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Pertanyaan layanan air minum\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#aliran-air \"Sumber air bersih Tasikmalaya\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.hero-text > div.hero__text > div.btn-row > a.btn.btn--secondary \"Daftar sambungan baru\"",
+    "msg": "\"Daftar sambungan baru\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--photo / section#layanan",
+    "msg": "116px between these sections, -60% against the median 288px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / section#aliran-air",
+    "msg": "398px between these sections, +38% against the median 288px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-caption",
+    "where": "section#komitmen > div.wrap > p.t-label \"Kabupaten dan Kota Tasikmalaya sejak 192\"",
+    "msg": "a muted 13px line of 1 row sits 0px under the picture spring-source.jpg: it reads as a caption: \"Kabupaten dan Kota Tasikmalaya sejak 192...\"; no caption or description under any image, render or visual (house rule)",
+    "fix": "take the line away: no caption or description under, over or on any image, render or visual; a licence credit goes in one footer line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Langsung ke konten\"",
+    "msg": "the first Tab stop is \"Langsung ke konten\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"cek tagihan air\"",
+    "msg": "\"cek tagihan air\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#faq \"Pertanyaan layanan air minum Jawaban sin\"",
+    "msg": "the content fills 54% of the section's height (486 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "spill",
+    "where": "section#aliran-air > div.wrap.mo-ph > div.mo-ph__stage > div.mo-ph__panel \"01 / 03 Tujuh mata air alami (473 L/deti\"",
+    "msg": "runs 71px past the bottom edge of the panel it sits on (div.mo-ph__stage > figure.mo-ph__pic:nth-of-type(1) > picture > img) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "keep the box inside the panel it starts on: shrink it, or grow the panel to hold it",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.span-6.stack-5 > ul.rows > li:nth-of-type(1) > a.rows__link \"Cek Tagihan Air Buka Cek Tagihan\"",
+    "msg": "a 342x25px tap target (and 4 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#layanan \"Layanan pelanggan air minum\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#berita \"Berita layanan air Tasikmalaya\"",
+    "msg": "pictures, effects and mocks cover 22% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "section#berita > div.wrap.grid > figure.split-photo.span-6 > img \"galeri-pipa-hdd-split.jpg\"",
+    "msg": "6 photographs in more than one look: warm and cool photographs mixed (b* -8 to +13); the odd one out is galeri-pipa-hdd-split.jpg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 197,
+   "layout": 7
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 19,
+ "at": "2026-11-29T13:14:55.591Z"
+}
