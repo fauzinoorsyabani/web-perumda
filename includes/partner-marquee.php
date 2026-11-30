@@ -1,40 +1,43 @@
-<!-- Mitra Pembayaran & Kerjasama — Marquee Halus Kanan ke Kiri -->
-<section aria-label="Mitra Pembayaran dan Kerjasama" class="py-10 bg-[#EFEFE9] border-y border-[#DCE1E5]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-    <h2 class="font-display text-lg font-bold text-[#102A43]">
-      Mitra Pembayaran &amp; Kerjasama Resmi
-    </h2>
-    <p class="text-xs text-[#52606D]">
-      Rekening air dapat dibayar lewat bank mitra, Kantor Pos, atau loket cabang.
-    </p>
+<?php
+$officialPartners = [
+    ['name' => 'Bank BJB', 'logo' => 'assets/images/partners/bank-bjb.png'],
+    ['name' => 'Bank BJB Syariah', 'logo' => 'assets/images/partners/bjb-syariah.png'],
+    ['name' => 'Bank BNI', 'logo' => 'assets/images/partners/bank-bni.png'],
+    ['name' => 'Bank Mandiri', 'logo' => 'assets/images/partners/bank-mandiri.png'],
+    ['name' => 'Bank Syariah Indonesia', 'logo' => 'assets/images/partners/bsi.png'],
+    ['name' => 'Bank BTN', 'logo' => 'assets/images/partners/bank-btn.png'],
+    ['name' => 'Pos Indonesia', 'logo' => 'assets/images/partners/pos-ind.png'],
+    ['name' => 'Tokopedia', 'logo' => 'assets/images/partners/tokopedia.png'],
+    ['name' => 'Shopee', 'logo' => 'assets/images/partners/shopee.png'],
+    ['name' => 'Bukalapak', 'logo' => 'assets/images/partners/bukalapak.png'],
+    ['name' => 'LinkAja', 'logo' => 'assets/images/partners/linkaja.png'],
+    ['name' => 'Alfamart', 'logo' => 'assets/images/partners/alfamart.png'],
+    ['name' => 'Indomaret', 'logo' => 'assets/images/partners/indomaret.png'],
+    ['name' => 'Kabar Priangan', 'logo' => 'assets/images/partners/kabar-priangan.png'],
+    ['name' => 'Tribun', 'logo' => 'assets/images/partners/tribun.png'],
+    ['name' => 'Radar Tasikmalaya', 'logo' => 'assets/images/partners/radar-tasik.png'],
+    ['name' => 'Pikiran Rakyat', 'logo' => 'assets/images/partners/pikiran-rakyat.png'],
+    ['name' => 'Media Indonesia', 'logo' => 'assets/images/partners/media-indonesia.png'],
+];
+?>
+<!-- PARTNER Auto-Scrolling Marquee (Right-to-Left + Blurred Input/Output Edges) -->
+<section class="ss-marquee-band ss-marquee-band--partner" id="partner" aria-labelledby="partner-h">
+  <div class="wrap">
+    <div class="ss-marquee-head">
+      <div>
+        <span class="ss-marquee-label">Partner</span>
+        <h2 id="partner-h" style="font-size: clamp(26px, 2.8vw, 38px); font-weight: 700; letter-spacing: -0.025em; margin-top: 6px; color: var(--brand-navy);">Mitra Pembayaran &amp; Media Resmi</h2>
+      </div>
+      <a class="link" href="tarif.php#mitra">Panduan bayar</a>
+    </div>
   </div>
 
-  <div class="marquee-viewport">
-    <div class="marquee-track marquee-track--partners flex items-center gap-4 px-4">
-      <?php for ($copy = 0; $copy < 2; $copy++): ?>
-        <?php foreach ($partnersMarquee as $partner): ?>
-          <div class="partner-item shrink-0 flex items-center gap-3.5 px-5 py-3 bg-white border border-[#DCE1E5] rounded-md">
-            <?php if (!empty($partner['logo'])): ?>
-              <img
-                src="<?= e($partner['logo']) ?>"
-                alt="<?= e($partner['name']) ?>"
-                loading="lazy"
-                class="partner-logo h-7 w-auto max-w-[92px] object-contain"
-                onerror="this.style.display='none'"
-              />
-            <?php else: ?>
-              <span class="px-2 py-1 rounded-sm bg-[#102A43] text-white font-display font-bold text-[11px]">
-                <?= e(substr($partner['name'], 0, 3)) ?>
-              </span>
-            <?php endif; ?>
-            <div class="leading-tight pr-1">
-              <div class="font-display font-bold text-sm text-[#102A43] whitespace-nowrap">
-                <?= e($partner['name']) ?>
-              </div>
-              <div class="text-[11px] text-[#52606D] whitespace-nowrap">
-                <?= e($partner['role']) ?>
-              </div>
-            </div>
+  <div class="ss-marquee-shell" style="--marquee-edge: #f5f9fc; --marquee-dur: 38s;">
+    <div class="ss-marquee-track">
+      <?php for ($loop = 0; $loop < 2; $loop++): ?>
+        <?php foreach ($officialPartners as $p): ?>
+          <div class="ss-logo-pill ss-logo-pill--partner"<?= $loop === 1 ? ' aria-hidden="true"' : '' ?>>
+            <img src="<?= e($p['logo']) ?>" alt="<?= $loop === 1 ? '' : e($p['name']) ?>" loading="lazy" decoding="async" />
           </div>
         <?php endforeach; ?>
       <?php endfor; ?>

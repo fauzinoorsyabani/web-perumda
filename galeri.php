@@ -21,53 +21,48 @@ require_once __DIR__ . '/includes/header.php';
 $albums = array_values(array_unique(array_column($galleryPhotos, 'album')));
 ?>
 
-<main class="flex-1">
-  <section class="bg-[#102A43] text-white py-12 lg:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-300 mb-3">
-        <a href="index.php" class="hover:text-white">Beranda</a>
+<main id="top">
+  <section class="inner-hero" aria-labelledby="galeri-page-h">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="index.php">Beranda</a>
         <span>/</span>
-        <span class="text-white font-semibold">Galeri Foto</span>
+        <span>Galeri</span>
       </nav>
-      <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Galeri Kegiatan &amp; Infrastruktur</h1>
-      <p class="text-slate-300 mt-2.5 text-base max-w-2xl leading-relaxed">
-        Dokumentasi pemasangan pipa distribusi, kegiatan pegawai, dan fasilitas pengolahan air bersih di Kabupaten dan Kota Tasikmalaya.
-      </p>
+      <h1 id="galeri-page-h" class="inner-hero__title">Galeri kegiatan dan infrastruktur</h1>
+      <p class="inner-hero__lead">Dokumentasi pemasangan pipa distribusi, kegiatan pegawai, dan fasilitas pengolahan air bersih di Kabupaten dan Kota Tasikmalaya.</p>
     </div>
   </section>
 
-  <section class="py-14 bg-[#F7F7F5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Album Filters -->
-      <div class="flex flex-wrap gap-2 pb-6 border-b border-[#DCE1E5] mb-8" data-filter-group="gallery">
-        <button type="button" data-filter-val="all" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#102A43] text-white cursor-pointer">
-          Semua Album
-        </button>
+  <section class="section section--flow" aria-label="Koleksi foto">
+    <div class="wrap stack-7">
+      <div class="filter-bar" data-filter-group="gallery" role="group" aria-label="Saring album foto">
+        <button type="button" data-filter-val="all" aria-pressed="true" class="filter-btn is-active">Semua album</button>
         <?php foreach ($albums as $alb): ?>
-          <button type="button" data-filter-val="<?= e($alb) ?>" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-white text-[#52606D] border border-[#DCE1E5] cursor-pointer">
-            <?= e($alb) ?>
-          </button>
+          <button type="button" data-filter-val="<?= e($alb) ?>" aria-pressed="false" class="filter-btn"><?= e($alb) ?></button>
         <?php endforeach; ?>
       </div>
 
-      <!-- Photo Grid -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="grid">
         <?php foreach ($galleryPhotos as $photo): ?>
-          <figure data-filter-item="gallery" data-filter-cat="<?= e($photo['album']) ?>" class="group bg-white border border-[#DCE1E5] rounded-md overflow-hidden flex flex-col">
+          <article data-filter-item="gallery" data-filter-cat="<?= e($photo['album']) ?>" class="span-4">
             <button
               type="button"
               data-lightbox="<?= e($photo['image']) ?>"
               data-caption="<?= e($photo['title'] . ' — ' . $photo['caption']) ?>"
-              class="block w-full aspect-[16/10] bg-[#EFEFE9] overflow-hidden cursor-pointer"
+              class="tile"
+              style="width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;"
+              aria-label="Perbesar foto <?= e($photo['title']) ?>"
             >
-              <img src="<?= e($photo['image']) ?>" alt="<?= e($photo['title']) ?>" loading="lazy" class="w-full h-full object-cover img-scale" />
+              <div class="tile__media">
+                <img src="<?= e($photo['image']) ?>" alt="<?= e($photo['title']) ?>" loading="lazy" decoding="async" />
+              </div>
+              <p class="t-label muted"><?= e($photo['album']) ?></p>
+              <div class="tile__head">
+                <h3><?= e($photo['title']) ?></h3>
+              </div>
             </button>
-            <figcaption class="p-4 space-y-1">
-              <div class="text-[11px] font-bold uppercase text-[#005A8D]"><?= e($photo['album']) ?></div>
-              <div class="font-display font-bold text-sm text-[#102A43]"><?= e($photo['title']) ?></div>
-              <p class="text-xs text-[#52606D] leading-relaxed"><?= e($photo['caption']) ?></p>
-            </figcaption>
-          </figure>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>

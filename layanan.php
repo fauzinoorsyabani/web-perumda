@@ -6,7 +6,7 @@ require_once __DIR__ . '/config/seo.php';
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'layanan';
-$pageTitle = 'Layanan & 5 Prosedur Pelanggan Resmi | ' . $officeInfo['name'];
+$pageTitle = 'Layanan Online & 5 Prosedur Pelanggan Resmi | ' . $officeInfo['name'];
 $pageDescription = 'Akses 6 layanan digital pelanggan serta 5 prosedur resmi Perumda Tirta Sukapura: Sambungan Baru, Bukaan Kembali, Penutupan Sambungan, Pembayaran Rekening, dan Balik Nama.';
 $canonicalPath = '/layanan.php';
 
@@ -34,104 +34,87 @@ $extraSchemas = [
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<main class="flex-1">
-  <!-- Clean Page Banner -->
-  <section class="bg-[#102A43] text-white py-12 lg:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-300 mb-3">
-        <a href="index.php" class="hover:text-white">Beranda</a>
+<main id="top">
+  <section class="inner-hero" aria-labelledby="layanan-page-h">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="index.php">Beranda</a>
         <span>/</span>
-        <span class="text-white font-semibold">Pelanggan</span>
+        <span>Layanan</span>
       </nav>
-      <h1 class="font-display text-3xl sm:text-4xl font-extrabold">
-        Layanan Online &amp; 5 Prosedur Pelanggan
-      </h1>
-      <p class="text-slate-300 mt-2.5 text-base max-w-2xl leading-relaxed">
-        Tautan portal pelanggan 24 jam beserta poster alur resmi sambungan baru, bukaan kembali, penutupan, pembayaran rekening, dan balik nama.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-        <a href="#portal" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200">Layanan Online</a>
+      <h1 id="layanan-page-h" class="inner-hero__title">Layanan online dan lima prosedur pelanggan</h1>
+      <p class="inner-hero__lead">Tautan portal layanan 24 jam beserta poster alur resmi sambungan baru, bukaan kembali, penutupan, pembayaran rekening, dan balik nama.</p>
+      <div class="anchor-strip">
+        <a class="anchor-chip" href="#portal">Portal online</a>
         <?php foreach ($officialProcedures as $proc): ?>
-          <a href="#<?= e($proc['id']) ?>" class="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-slate-200">
-            <?= e(str_replace('Prosedur ', '', $proc['title'])) ?>
-          </a>
+          <a class="anchor-chip" href="#<?= e($proc['id']) ?>"><?= e(str_replace('Prosedur ', '', $proc['title'])) ?></a>
         <?php endforeach; ?>
+        <a class="anchor-chip" href="#faq-lengkap">Pertanyaan umum</a>
       </div>
     </div>
   </section>
 
-  <!-- 6 Layanan Online -->
-  <section id="portal" class="py-14 bg-white border-b border-[#DCE1E5] scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-[#DCE1E5]">
-        <h2 class="font-display text-2xl font-extrabold text-[#102A43]">Portal Layanan Online</h2>
-        <a href="tarif.php" class="text-sm font-bold text-[#005A8D] hover:underline">Lihat Tarif Air 2025 &amp; Simulasi →</a>
+  <!-- 6 Layanan Digital -->
+  <section id="portal" class="section section--flow" aria-labelledby="portal-h">
+    <div class="wrap stack-7">
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="portal-h">Portal layanan online</h2>
+          <p>Enam kanal digital aktif untuk pengecekan tagihan, pengajuan pasang baru, dan pelaporan gangguan.</p>
+        </div>
+        <a class="link" href="tarif.php">Lihat tarif air 2025 dan simulasi</a>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:gap-x-10">
+      <div class="grid">
         <?php foreach ($digitalServices as $svc): ?>
-          <div class="py-7 border-b border-[#DCE1E5] flex flex-col justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2.5 mb-2">
-                <i data-lucide="<?= e($svc['icon']) ?>" class="w-5 h-5 text-[#005A8D]"></i>
-                <h3 class="font-display text-lg font-bold text-[#102A43]"><?= e($svc['title']) ?></h3>
-              </div>
-              <p class="text-sm text-[#52606D] leading-relaxed"><?= e($svc['description']) ?></p>
-            </div>
-            <div>
-              <a href="<?= e($svc['href']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#005A8D] hover:text-[#102A43]">
-                <span><?= e($svc['cta']) ?></span>
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-          </div>
+          <article class="card span-4">
+            <h3><?= e($svc['title']) ?></h3>
+            <p><?= e($svc['description']) ?></p>
+            <p><a class="link" href="<?= e($svc['href']) ?>" target="_blank" rel="noopener noreferrer"><?= e($svc['cta']) ?></a></p>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
   </section>
 
-  <!-- 5 PROSEDUR PELANGGAN RESMI DENGAN INFOGRAFIS ASLI -->
-  <section id="prosedur" class="py-14 bg-[#F7F7F5] border-b border-[#DCE1E5]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <div>
-        <h2 class="font-display text-2xl font-extrabold text-[#102A43]">5 Prosedur Pelayanan Resmi</h2>
-        <p class="text-sm text-[#52606D] mt-1">Klik gambar prosedur untuk memperbesar dan membaca rincian syarat lengkap.</p>
+  <!-- 5 Prosedur Resmi dengan Infografis -->
+  <section id="prosedur" class="section section--flow ground-surface" aria-labelledby="prosedur-h">
+    <div class="wrap stack-7">
+      <div class="section-head">
+        <h2 id="prosedur-h">Lima prosedur pelayanan resmi</h2>
+        <p>Pilih gambar infografis untuk memperbesar dan membaca rincian persyaratan lengkap.</p>
       </div>
 
-      <div class="space-y-8">
+      <div class="stack-7">
         <?php foreach ($officialProcedures as $idx => $proc): ?>
-          <div id="<?= e($proc['id']) ?>" class="bg-white border border-[#DCE1E5] rounded-md p-6 grid lg:grid-cols-12 gap-8 items-center scroll-mt-24">
-            <div class="lg:col-span-5 space-y-4">
-              <div class="text-xs font-bold text-[#005A8D] tabular-nums">PROSEDUR 0<?= $idx + 1 ?></div>
-              <h3 class="font-display text-2xl font-extrabold text-[#102A43]"><?= e($proc['title']) ?></h3>
-              <p class="text-sm text-[#52606D] leading-relaxed"><?= e($proc['summary']) ?></p>
-              <div class="pt-2 flex flex-wrap items-center gap-3">
+          <div id="<?= e($proc['id']) ?>" class="grid grid--top">
+            <div class="span-5 stack-4">
+              <p class="t-label muted">Prosedur 0<?= $idx + 1 ?></p>
+              <h3><?= e($proc['title']) ?></h3>
+              <p class="measure"><?= e($proc['summary']) ?></p>
+              <div class="btn-row">
                 <a
+                  class="btn btn--primary"
                   href="<?= e($proc['cta_url']) ?>"
                   <?= str_starts_with($proc['cta_url'], 'http') ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
-                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-[#005A8D] hover:bg-[#00446B] text-white text-xs font-bold"
-                >
-                  <span><?= e($proc['cta']) ?></span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </a>
+                ><?= e($proc['cta']) ?></a>
                 <button
                   type="button"
+                  class="btn btn--secondary"
                   data-lightbox="<?= e($proc['image']) ?>"
                   data-caption="<?= e($proc['title']) ?> — Perumda Air Minum Tirta Sukapura"
-                  class="px-4 py-2.5 rounded-md bg-[#EFEFE9] hover:bg-[#DCE1E5] text-[#102A43] text-xs font-bold cursor-pointer"
-                >
-                  Perbesar Infografis
-                </button>
+                >Perbesar infografis</button>
               </div>
             </div>
-            <div class="lg:col-span-7">
+            <div class="span-6 start-7">
               <button
                 type="button"
+                class="doc-trigger"
                 data-lightbox="<?= e($proc['image']) ?>"
                 data-caption="<?= e($proc['title']) ?> — Perumda Air Minum Tirta Sukapura"
-                class="block w-full rounded-md overflow-hidden border border-[#DCE1E5] bg-[#F7F7F5] cursor-pointer"
+                aria-label="Perbesar infografis <?= e($proc['title']) ?>"
               >
-                <img src="<?= e($proc['image']) ?>" alt="<?= e($proc['title']) ?>" loading="lazy" class="w-full h-auto max-h-[420px] object-contain mx-auto" />
+                <img src="<?= e($proc['image']) ?>" alt="<?= e($proc['title']) ?>" loading="lazy" decoding="async" />
               </button>
             </div>
           </div>
@@ -142,22 +125,20 @@ require_once __DIR__ . '/includes/header.php';
 
   <?php require __DIR__ . '/includes/partner-marquee.php'; ?>
 
-  <!-- FAQ Lengkap -->
-  <section class="py-14 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl font-extrabold text-[#102A43] mb-6">Pertanyaan Umum Pelanggan</h2>
-      <div class="divide-y divide-[#DCE1E5] border-y border-[#DCE1E5]">
-        <?php foreach ($faqs as $i => $faq): ?>
-          <div class="faq-item py-4" data-open="<?= $i === 0 ? 'true' : 'false' ?>">
-            <button type="button" data-faq-toggle class="w-full flex items-center justify-between gap-4 text-left cursor-pointer">
-              <span class="font-display font-bold text-base text-[#102A43]"><?= e($faq['q']) ?></span>
-              <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-[#005A8D] shrink-0 transition-transform duration-300"></i>
-            </button>
-            <div class="faq-content">
-              <div class="faq-inner">
-                <p class="pt-3 text-sm text-[#52606D] leading-relaxed"><?= e($faq['a']) ?></p>
-              </div>
-            </div>
+  <!-- FAQ Lengkap (Terbuka Penuh — Zero Accordion) -->
+  <section id="faq-lengkap" class="section section--flow" aria-labelledby="faq-lengkap-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4">
+        <div class="section-head">
+          <h2 id="faq-lengkap-h">Pertanyaan umum pelanggan</h2>
+          <p>Jawaban lengkap mengenai cek tagihan, pendaftaran sambungan baru, bank mitra, dan pengaduan gangguan.</p>
+        </div>
+      </div>
+      <div class="faq span-7 start-6">
+        <?php foreach ($faqs as $faq): ?>
+          <div class="faq__item">
+            <h3><?= e($faq['q']) ?></h3>
+            <p><?= e($faq['a']) ?></p>
           </div>
         <?php endforeach; ?>
       </div>
