@@ -87,7 +87,7 @@ $publicDigitalApps = [
           <div class="ss-company-visual__glow" aria-hidden="true"></div>
           <div class="ss-company-visual__backplate" aria-hidden="true"></div>
 
-          <figure class="ss-company-visual__frame" data-hero-drag title="Geser dengan kursor untuk melihat foto lainnya">
+          <figure class="ss-company-visual__frame" data-hero-drag>
             <div class="ss-hero-slides" data-hero-track>
               <?php foreach ($heroCompanySlides as $idx => $slide): ?>
                 <div class="ss-hero-slide" data-hero-slide="<?= $idx ?>">
