@@ -4,6 +4,7 @@
 backups/
 assets/uploads/news/*
 !assets/uploads/news/.gitkeep
+!assets/uploads/news/.htaccess
 *.log
 .DS_Store
 Thumbs.db

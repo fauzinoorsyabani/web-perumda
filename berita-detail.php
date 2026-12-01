@@ -85,7 +85,7 @@ $articleImg = str_starts_with($article['image'], 'assets/images/') && !str_start
     <div class="wrap grid grid--top">
       <article class="span-8 stack-7">
         <div class="tile__media tile--wide">
-          <?= renderPicture($articleImg, $article['title'], ['decoding' => 'async', 'onerror' => "this.src='" . e($articleFallback) . "'"]) ?>
+          <?= renderPicture($articleImg, $article['title'], ['decoding' => 'async', 'onerror' => "this.src='" . e(appUrl($articleFallback)) . "'"]) ?>
         </div>
 
         <?php if (!empty($article['key_points'])): ?>
@@ -140,7 +140,7 @@ $articleImg = str_starts_with($article['image'], 'assets/images/') && !str_start
           <article class="span-4">
             <a href="berita-detail.php?slug=<?= urlencode($rel['slug']) ?>" class="tile">
               <div class="tile__media">
-                <?= renderPicture($relImg, $rel['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e($relFallback) . "'"]) ?>
+                <?= renderPicture($relImg, $rel['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e(appUrl($relFallback)) . "'"]) ?>
               </div>
               <div class="rows__meta">
                 <span class="rows__tag"><?= e($rel['category']) ?></span>

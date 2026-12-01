@@ -749,3 +749,124 @@ switch ($view):
         <?php
         break;
 endswitch;
+
+// =========================================================================
+// Tambahan Section 2, 3, & 4 Terkurasi untuk setiap Halaman Dedikasi
+// =========================================================================
+if (!empty($pageExtras['s2'])):
+    $s2 = $pageExtras['s2'];
+    ?>
+    <section class="section section--flow ground-surface" aria-labelledby="sec2-title">
+      <div class="wrap grid grid--top">
+        <div class="span-6 stack-5">
+          <div class="section-head">
+            <p class="t-label" style="color: var(--brand-cyan);"><?= e($s2['eyebrow']) ?></p>
+            <h2 id="sec2-title"><?= e($s2['title']) ?></h2>
+            <p><?= e($s2['lead']) ?></p>
+          </div>
+
+          <div class="extra-prose stack-4">
+            <?php foreach ($s2['body'] as $para): ?>
+              <p class="measure"><?= e($para) ?></p>
+            <?php endforeach; ?>
+          </div>
+
+          <?php if (!empty($s2['rows'])): ?>
+            <ul class="rows">
+              <?php foreach ($s2['rows'] as $row): ?>
+                <li>
+                  <span class="rows__name"><?= e($row['label']) ?></span>
+                  <span class="rows__value"><?= e($row['val']) ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+        </div>
+
+        <div class="span-6 start-7 stack-4">
+          <div class="card stack-3">
+            <button
+              type="button"
+              class="doc-trigger"
+              data-lightbox="<?= e(appUrl(str_replace('.webp', '.avif', $s2['image']))) ?>"
+              data-caption="<?= e($s2['caption']) ?>"
+              aria-label="Perbesar foto <?= e($s2['alt']) ?>"
+            >
+              <?= renderPicture($s2['image'], $s2['alt'], ['loading' => 'lazy', 'decoding' => 'async']) ?>
+            </button>
+            <p class="t-small muted"><?= e($s2['caption']) ?></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <?php
+endif;
+
+if (!empty($pageExtras['s3'])):
+    $s3 = $pageExtras['s3'];
+    ?>
+    <section class="section section--flow" aria-labelledby="sec3-title">
+      <div class="wrap stack-7">
+        <div class="section-head">
+          <h2 id="sec3-title"><?= e($s3['title']) ?></h2>
+          <p><?= e($s3['subtitle']) ?></p>
+        </div>
+
+        <div class="grid">
+          <?php foreach ($s3['cards'] as $card): ?>
+            <article class="card span-4 stack-3">
+              <p class="t-label" style="color: var(--brand-cyan);"><?= e($card['tag']) ?></p>
+              <h3><?= e($card['title']) ?></h3>
+              <p class="t-small muted"><?= e($card['desc']) ?></p>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    </section>
+    <?php
+endif;
+
+if (!empty($pageExtras['s4'])):
+    $s4 = $pageExtras['s4'];
+    ?>
+    <section class="section section--flow ground-surface" aria-labelledby="sec4-title">
+      <div class="wrap stack-7">
+        <div class="grid grid--top">
+          <div class="span-4">
+            <div class="section-head">
+              <h2 id="sec4-title"><?= e($s4['qa_title']) ?></h2>
+              <p><?= e($s4['qa_subtitle']) ?></p>
+            </div>
+          </div>
+
+          <div class="faq span-7 start-6">
+            <?php foreach ($s4['qa'] as $faqItem): ?>
+              <div class="faq__item">
+                <h3><?= e($faqItem['q']) ?></h3>
+                <p><?= e($faqItem['a']) ?></p>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        </div>
+
+        <?php if (!empty($s4['actions'])): ?>
+          <div class="grid">
+            <?php foreach ($s4['actions'] as $act): ?>
+              <?php
+              $isExtAct = str_starts_with($act['href'], 'http');
+              $actHref  = $isExtAct ? $act['href'] : appUrl($act['href']);
+              ?>
+              <article class="span-4">
+                <a class="card action-card" href="<?= e($actHref) ?>"<?= $isExtAct ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
+                  <p class="t-label muted"><?= e($act['label']) ?></p>
+                  <h3><?= e($act['title']) ?></h3>
+                  <span class="link"><?= $isExtAct ? 'Buka portal eksternal' : 'Lihat halaman' ?></span>
+                </a>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    </section>
+    <?php
+endif;

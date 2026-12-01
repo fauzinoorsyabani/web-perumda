@@ -5,6 +5,7 @@ define('PERUMDA_SKIP_DB_LOAD', true);
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
 require_once __DIR__ . '/config/pages_registry.php';
+require_once __DIR__ . '/config/subpage_sections.php';
 
 $group = trim((string) ($_GET['grup'] ?? ''), "/ \t\n\r");
 $slug  = trim((string) ($_GET['slug'] ?? ''), "/ \t\n\r");
@@ -81,6 +82,11 @@ if ($page['view'] === 'prosedur') {
     }
 }
 
+$pageExtras = $subpageExtras[$key] ?? [];
+if (!empty($pageExtras['s4']['qa'])) {
+    $extraSchemas[] = buildFaqSchema($pageExtras['s4']['qa']);
+}
+
 require_once __DIR__ . '/includes/header.php';
 $view = $page['view'];
 ?>
@@ -132,7 +138,7 @@ $view = $page['view'];
   <?php require __DIR__ . '/includes/pages/subpage_views.php'; ?>
 
   <!-- Navigasi Antar Sub-Halaman -->
-  <section class="section section--flow ground-surface" aria-label="Navigasi halaman berikutnya">
+  <section class="section section--flow" aria-label="Navigasi halaman berikutnya">
     <div class="wrap">
       <div class="subpager">
         <?php if ($prevSibling): ?>

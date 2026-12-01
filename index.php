@@ -418,7 +418,7 @@ $publicDigitalApps = [
           ?>
           <a class="ss-news-card" href="berita-detail.php?slug=<?= urlencode($item['slug']) ?>">
             <div class="ss-news-card__pic">
-              <?= renderPicture($imgSrc, $item['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e($fallback) . "'"]) ?>
+              <?= renderPicture($imgSrc, $item['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e(appUrl($fallback)) . "'"]) ?>
             </div>
             <div class="ss-news-card__body">
               <span class="ss-tag<?= $item['category'] === 'Info Gangguan' ? '' : ' ss-tag--acc' ?>" style="width: fit-content;"><?= e($item['category']) ?></span>

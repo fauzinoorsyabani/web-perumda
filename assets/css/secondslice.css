@@ -1278,14 +1278,18 @@ a.tile:hover .tile__media img, button.tile:hover .tile__media img { transform: s
 
 .rows > li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
   gap: 4px 20px;
   padding-block: 16px;
   border-bottom: 1px solid var(--hair);
 }
 .rows > li:first-child { padding-top: 0; }
 .rows__name { font-weight: 600; color: var(--ink); }
-.rows__value { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); white-space: nowrap; }
+.rows__value { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .rows > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .rows__value { grid-column: 1; grid-row: auto; text-align: left; font-size: 14.5px; }
+}
 .rows > li > p { grid-column: 1; color: var(--ink2); font-size: 15.5px; }
 .rows__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--dim); }
 .rows__tag { color: var(--acc); font-weight: 600; }
@@ -1898,4 +1902,24 @@ a.tile:hover .tile__media img, button.tile:hover .tile__media img { transform: s
 @media (max-width: 640px) {
   .subpager { grid-template-columns: 1fr; }
   .subpager__card--next { text-align: left; align-items: flex-start; }
+}
+.extra-prose p {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+.action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.action-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-stage), 0 0 0 1px rgba(0, 175, 225, 0.35);
+}
+.action-card .link {
+  margin-top: auto;
+  padding-top: 6px;
 }

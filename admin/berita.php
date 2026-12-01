@@ -96,10 +96,19 @@ renderAdminHeader('Kelola Berita & Info', 'berita', $admin);
         </tr>
       <?php else: ?>
         <?php foreach ($articles as $row): ?>
+          <?php
+          $rawImg = (string) ($row['image_url'] ?? 'assets/images/web/berita-pengumuman.webp');
+          $thumbUrl = str_starts_with($rawImg, 'http') ? $rawImg : ('../' . ltrim($rawImg, '/'));
+          ?>
           <tr class="hover:bg-[#F7F7F5]">
             <td class="py-3.5 px-4 max-w-md">
-              <div class="font-bold text-[#102A43]"><?= e((string) $row['title']) ?></div>
-              <div class="text-xs text-[#52606D] mt-0.5 truncate">/berita-detail.php?slug=<?= e((string) $row['slug']) ?></div>
+              <div class="flex items-center gap-3">
+                <img src="<?= e($thumbUrl) ?>" alt="" class="w-14 h-10 object-cover rounded border border-[#DCE1E5] shrink-0 bg-slate-100" onerror="this.style.display='none'" />
+                <div class="min-w-0">
+                  <div class="font-bold text-[#102A43] truncate"><?= e((string) $row['title']) ?></div>
+                  <div class="text-xs text-[#52606D] mt-0.5 truncate">/berita-detail.php?slug=<?= e((string) $row['slug']) ?></div>
+                </div>
+              </div>
             </td>
             <td class="py-3.5 px-4 text-[#52606D] whitespace-nowrap"><?= e((string) $row['category']) ?></td>
             <td class="py-3.5 px-4 whitespace-nowrap">

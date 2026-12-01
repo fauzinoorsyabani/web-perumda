@@ -88,7 +88,7 @@ $categories = ['Semua', 'Perbaikan', 'Info Gangguan', 'Panduan', 'Kinerja', 'Pen
           >
             <a href="berita-detail.php?slug=<?= urlencode($item['slug']) ?>" class="tile">
               <div class="tile__media">
-                <?= renderPicture($imgSrc, $item['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e($fallback) . "'"]) ?>
+                <?= renderPicture($imgSrc, $item['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e(appUrl($fallback)) . "'"]) ?>
               </div>
               <div class="rows__meta">
                 <span class="<?= $item['category'] === 'Info Gangguan' ? 'rows__tag--alert' : 'rows__tag' ?>"><?= e($item['category']) ?></span>
