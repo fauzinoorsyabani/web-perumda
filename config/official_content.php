@@ -3,23 +3,25 @@ declare(strict_types=1);
 
 /**
  * Konten Resmi Lengkap Perumda Air Minum Tirta Sukapura
- * Diekstrak langsung dari situs resmi perumdaairminumtirtasukapura.com
+ * Diekstrak langsung (reverse-engineered) dari situs resmi perumdaairminumtirtasukapura.com
  */
 
 $navMenus = [
     ['id' => 'beranda', 'label' => 'Beranda', 'href' => 'index.php', 'children' => []],
+    ['id' => 'berita', 'label' => 'Berita', 'href' => 'berita.php', 'children' => []],
     [
         'id'       => 'profil',
         'label'    => 'Profil',
         'href'     => 'profil.php',
         'children' => [
-            ['label' => 'Sejarah Singkat',     'href' => 'profil.php#sejarah'],
-            ['label' => 'Visi dan Misi',       'href' => 'profil.php#visi-misi'],
-            ['label' => 'Direktur & Dewas',    'href' => 'profil.php#pimpinan'],
-            ['label' => 'Struktur Organisasi', 'href' => 'profil.php#struktur'],
-            ['label' => 'Kepegawaian',         'href' => 'profil.php#kepegawaian'],
-            ['label' => 'Program Kerja',       'href' => 'profil.php#program-kerja'],
-            ['label' => 'Filosofi Logo',       'href' => 'profil.php#filosofi-logo'],
+            ['label' => 'Sejarah Singkat',     'desc' => 'Perjalanan sejak 1925',          'href' => 'profil.php#sejarah'],
+            ['label' => 'Visi dan Misi',       'desc' => 'Arah dan tujuan layanan',        'href' => 'profil.php#visi-misi'],
+            ['label' => 'Direktur',            'desc' => 'Profil pimpinan direksi',        'href' => 'profil.php#direktur'],
+            ['label' => 'Dewan Pengawas',      'desc' => 'Pengawasan tata kelola',         'href' => 'profil.php#dewan-pengawas'],
+            ['label' => 'Struktur Organisasi', 'desc' => 'Bagan organisasi perusahaan',    'href' => 'profil.php#struktur'],
+            ['label' => 'Kepegawaian',         'desc' => 'Kantor pusat & 17 cabang/unit',  'href' => 'profil.php#kepegawaian'],
+            ['label' => 'Program Kerja',       'desc' => '10 prioritas strategis',         'href' => 'profil.php#program-kerja'],
+            ['label' => 'Filosofi Logo',       'desc' => 'Makna 6 unsur lambang',          'href' => 'profil.php#filosofi-logo'],
         ],
     ],
     [
@@ -27,10 +29,11 @@ $navMenus = [
         'label'    => 'Air Minum',
         'href'     => 'air-minum.php',
         'children' => [
-            ['label' => 'Sumber Air Baku',     'href' => 'air-minum.php#sumber-air'],
-            ['label' => 'Kapasitas Produksi',  'href' => 'air-minum.php#kapasitas'],
-            ['label' => 'Sistem Distribusi',   'href' => 'air-minum.php#distribusi'],
-            ['label' => 'Cakupan Pelayanan',   'href' => 'air-minum.php#cakupan'],
+            ['label' => 'Sumber Air Baku',     'desc' => '7 mata air & 2 IPA sungai',      'href' => 'air-minum.php#sumber-air'],
+            ['label' => 'Kapasitas Produksi',  'desc' => 'Total debit 513 L/detik',        'href' => 'air-minum.php#kapasitas'],
+            ['label' => 'Sistem Distribusi',   'desc' => 'Regional Cipondok & 17 cabang',  'href' => 'air-minum.php#distribusi'],
+            ['label' => 'Cakupan Pelayanan',   'desc' => 'Kabupaten & Kota Tasikmalaya',   'href' => 'air-minum.php#cakupan'],
+            ['label' => 'Laporan Keuangan',    'desc' => 'Transparansi & akuntabilitas',   'href' => 'air-minum.php#laporan-keuangan'],
         ],
     ],
     [
@@ -38,12 +41,11 @@ $navMenus = [
         'label'    => 'Pelanggan',
         'href'     => 'layanan.php',
         'children' => [
-            ['label' => 'Layanan Digital Online',      'href' => 'layanan.php#portal'],
-            ['label' => 'Prosedur Sambungan Baru',     'href' => 'layanan.php#prosedur-sambar'],
-            ['label' => 'Prosedur Bukaan Kembali',     'href' => 'layanan.php#prosedur-bukaan'],
-            ['label' => 'Prosedur Penutupan Sambungan','href' => 'layanan.php#prosedur-penutupan'],
-            ['label' => 'Prosedur Pembayaran Rekening','href' => 'layanan.php#prosedur-pembayaran'],
-            ['label' => 'Prosedur Balik Nama',         'href' => 'layanan.php#prosedur-balik-nama'],
+            ['label' => 'Prosedur Sambungan Baru',      'desc' => 'Daftar online SIMPEL & pasang meter', 'href' => 'layanan.php#prosedur-sambar'],
+            ['label' => 'Prosedur Bukaan Kembali',      'desc' => 'Aktivasi ulang sambungan',            'href' => 'layanan.php#prosedur-bukaan'],
+            ['label' => 'Prosedur Penutupan Sambungan', 'desc' => 'Penutupan sementara atau tetap',      'href' => 'layanan.php#prosedur-penutupan'],
+            ['label' => 'Prosedur Pembayaran Rekening Air', 'desc' => 'Tata cara pelunasan tagihan',     'href' => 'layanan.php#prosedur-pembayaran'],
+            ['label' => 'Prosedur Balik Nama',          'desc' => 'Perubahan data kepemilikan',          'href' => 'layanan.php#prosedur-balik-nama'],
         ],
     ],
     [
@@ -51,16 +53,37 @@ $navMenus = [
         'label'    => 'Tarif',
         'href'     => 'tarif.php',
         'children' => [
-            ['label' => 'Klasifikasi Pelanggan', 'href' => 'tarif.php#klasifikasi'],
-            ['label' => 'Tarif Air 2025',        'href' => 'tarif.php#tarif-air'],
-            ['label' => 'Tarif Pemasangan Baru', 'href' => 'tarif.php#biaya-sambar'],
-            ['label' => 'Simulasi Tagihan',      'href' => 'tarif.php#simulasi'],
-            ['label' => 'Mitra Pembayaran',      'href' => 'tarif.php#mitra'],
+            ['label' => 'Klasifikasi Pelanggan', 'desc' => 'Golongan sosial hingga niaga',  'href' => 'tarif.php#klasifikasi'],
+            ['label' => 'Tarif Air',             'desc' => 'Daftar resmi tarif air 2025',    'href' => 'tarif.php#tarif-air'],
+            ['label' => 'Tarif Pemasangan Baru', 'desc' => 'Rincian biaya Sambar & simulasi','href' => 'tarif.php#biaya-sambar'],
+            ['label' => 'Mitra Pembayaran',      'desc' => 'Bank, mobile banking & ritel',   'href' => 'tarif.php#mitra'],
         ],
     ],
-    ['id' => 'berita', 'label' => 'Berita', 'href' => 'berita.php', 'children' => []],
-    ['id' => 'galeri', 'label' => 'Galeri', 'href' => 'galeri.php', 'children' => []],
-    ['id' => 'kontak', 'label' => 'Kontak', 'href' => 'kontak.php', 'children' => []],
+    ['id' => 'galeri', 'label' => 'Galeri Foto', 'href' => 'galeri.php', 'children' => []],
+    ['id' => 'kontak', 'label' => 'Hubungi Kami', 'href' => 'kontak.php', 'children' => []],
+    ['id' => 'cek-tagihan', 'label' => 'Cek Tagihan', 'href' => 'http://asindotama.com/layanantirtasukapura/', 'external' => true, 'children' => []],
+];
+
+$paymentPartnersCatalog = [
+    ['name' => 'Bank BJB',               'group' => 'Bank & Mobile Banking', 'channel' => 'ATM, Teller & QRIS',     'logo' => 'assets/images/partners/bank-bjb.webp',         'fallback' => 'assets/images/partners/bank-bjb.png'],
+    ['name' => 'Bank BJB Syariah',       'group' => 'Bank & Mobile Banking', 'channel' => 'Teller & Mobile Syariah','logo' => 'assets/images/partners/bjb-syariah.webp',      'fallback' => 'assets/images/partners/bjb-syariah.png'],
+    ['name' => 'DIGI by Bank BJB',       'group' => 'Bank & Mobile Banking', 'channel' => 'Aplikasi Mobile',        'logo' => 'assets/images/partners/digi-bjb.webp',         'fallback' => 'assets/images/partners/digi-bjb.png'],
+    ['name' => 'Bank BNI',               'group' => 'Bank & Mobile Banking', 'channel' => 'ATM, Teller & Internet', 'logo' => 'assets/images/partners/bank-bni.webp',         'fallback' => 'assets/images/partners/bank-bni.png'],
+    ['name' => 'wondr by BNI',           'group' => 'Bank & Mobile Banking', 'channel' => 'Aplikasi Mobile',        'logo' => 'assets/images/partners/wondr-bni-app.webp',    'fallback' => 'assets/images/partners/wondr-bni-app.png'],
+    ['name' => 'Bank Mandiri',           'group' => 'Bank & Mobile Banking', 'channel' => 'ATM & Multipayment',     'logo' => 'assets/images/partners/bank-mandiri.webp',     'fallback' => 'assets/images/partners/bank-mandiri.png'],
+    ['name' => "Livin' by Mandiri",      'group' => 'Bank & Mobile Banking', 'channel' => 'Aplikasi Mobile',        'logo' => 'assets/images/partners/livin-mandiri-app.webp','fallback' => 'assets/images/partners/livin-mandiri-app.png'],
+    ['name' => 'Bank BTN',               'group' => 'Bank & Mobile Banking', 'channel' => 'ATM & Loket Cabang',     'logo' => 'assets/images/partners/bank-btn.webp',         'fallback' => 'assets/images/partners/bank-btn.png'],
+    ['name' => 'balé / BTN Mobile',      'group' => 'Bank & Mobile Banking', 'channel' => 'Aplikasi Mobile',        'logo' => 'assets/images/partners/btn-mobile.webp',       'fallback' => 'assets/images/partners/btn-mobile.png'],
+    ['name' => 'Bank Syariah Indonesia', 'group' => 'Bank & Mobile Banking', 'channel' => 'BSI Net & Teller',       'logo' => 'assets/images/partners/bsi.webp',              'fallback' => 'assets/images/partners/bsi.png'],
+    ['name' => 'BYOND by BSI',           'group' => 'Bank & Mobile Banking', 'channel' => 'Aplikasi Mobile',        'logo' => 'assets/images/partners/byond-bsi.webp',        'fallback' => 'assets/images/partners/byond-bsi.png'],
+    ['name' => 'Pos Indonesia',          'group' => 'Loket & Ritel',         'channel' => 'Kantor Pos Terdekat',    'logo' => 'assets/images/partners/pos-ind.webp',          'fallback' => 'assets/images/partners/pos-ind.png'],
+    ['name' => 'POSPAY',                 'group' => 'Loket & Ritel',         'channel' => 'Aplikasi POSPAY',        'logo' => 'assets/images/partners/pospay.webp',           'fallback' => 'assets/images/partners/pospay.png'],
+    ['name' => 'Alfamart',               'group' => 'Loket & Ritel',         'channel' => 'Kasir Gerai 24 Jam',     'logo' => 'assets/images/partners/alfamart.webp',         'fallback' => 'assets/images/partners/alfamart.png'],
+    ['name' => 'Indomaret',              'group' => 'Loket & Ritel',         'channel' => 'Kasir & i.Saku',         'logo' => 'assets/images/partners/indomaret.webp',        'fallback' => 'assets/images/partners/indomaret.png'],
+    ['name' => 'Tokopedia',              'group' => 'E-Commerce & E-Wallet', 'channel' => 'Menu Tagihan PDAM',      'logo' => 'assets/images/partners/tokopedia.webp',        'fallback' => 'assets/images/partners/tokopedia.png'],
+    ['name' => 'Shopee',                 'group' => 'E-Commerce & E-Wallet', 'channel' => 'Pulsa, Tagihan & Tiket', 'logo' => 'assets/images/partners/shopee.webp',           'fallback' => 'assets/images/partners/shopee.png'],
+    ['name' => 'Bukalapak',              'group' => 'E-Commerce & E-Wallet', 'channel' => 'Menu PDAM Online',       'logo' => 'assets/images/partners/bukalapak.webp',        'fallback' => 'assets/images/partners/bukalapak.png'],
+    ['name' => 'LinkAja',                'group' => 'E-Commerce & E-Wallet', 'channel' => 'Dompet Digital PDAM',    'logo' => 'assets/images/partners/linkaja.webp',          'fallback' => 'assets/images/partners/linkaja.png'],
 ];
 
 $leadership = [
@@ -217,7 +240,8 @@ $officialProcedures = [
     [
         'id'      => 'prosedur-sambar',
         'title'   => 'Prosedur Sambungan Baru',
-        'image'   => 'assets/images/official/prosedur-sambar.jpg',
+        'image'   => 'assets/images/web/official/prosedur-sambar.webp',
+        'full'    => 'assets/images/official/prosedur-sambar.jpg',
         'summary' => 'Tahapan pendaftaran pemasangan pipa dan meter air bagi calon pelanggan baru melalui portal SIMPEL atau loket cabang.',
         'cta_url' => 'https://simpel.app-tirtasukapura.com/panel/public-page/pendaftaran',
         'cta'     => 'Daftar Online via SIMPEL',
@@ -225,7 +249,8 @@ $officialProcedures = [
     [
         'id'      => 'prosedur-bukaan',
         'title'   => 'Prosedur Bukaan Kembali',
-        'image'   => 'assets/images/official/prosedur-bukaan.jpg',
+        'image'   => 'assets/images/web/official/prosedur-bukaan.webp',
+        'full'    => 'assets/images/official/prosedur-bukaan.jpg',
         'summary' => 'Ketentuan pengaktifan ulang sambungan air yang sebelumnya ditutup sementara atau diputus karena tunggakan.',
         'cta_url' => 'kontak.php#cabang',
         'cta'     => 'Cari Kantor Cabang',
@@ -233,7 +258,8 @@ $officialProcedures = [
     [
         'id'      => 'prosedur-penutupan',
         'title'   => 'Prosedur Penutupan Sambungan',
-        'image'   => 'assets/images/official/prosedur-penutupan.jpg',
+        'image'   => 'assets/images/web/official/prosedur-penutupan.webp',
+        'full'    => 'assets/images/official/prosedur-penutupan.jpg',
         'summary' => 'Alur permohonan penutupan sementara atau permanen sambungan air minum atas permintaan pelanggan.',
         'cta_url' => 'kontak.php#cabang',
         'cta'     => 'Hubungi Cabang Terkait',
@@ -241,7 +267,8 @@ $officialProcedures = [
     [
         'id'      => 'prosedur-pembayaran',
         'title'   => 'Prosedur Pembayaran Rekening Air',
-        'image'   => 'assets/images/official/prosedur-pembayaran.jpg',
+        'image'   => 'assets/images/web/official/prosedur-pembayaran.webp',
+        'full'    => 'assets/images/official/prosedur-pembayaran.jpg',
         'summary' => 'Tata cara pengecekan dan pelunasan rekening air bulanan melalui bank mitra, Kantor Pos, atau loket resmi.',
         'cta_url' => 'http://asindotama.com/layanantirtasukapura/',
         'cta'     => 'Cek Tagihan Sekarang',
@@ -249,7 +276,8 @@ $officialProcedures = [
     [
         'id'      => 'prosedur-balik-nama',
         'title'   => 'Prosedur Balik Nama Pelanggan',
-        'image'   => 'assets/images/official/prosedur-balik-nama.jpg',
+        'image'   => 'assets/images/web/official/prosedur-balik-nama.webp',
+        'full'    => 'assets/images/official/prosedur-balik-nama.jpg',
         'summary' => 'Persyaratan perubahan nama pemilik sambungan air minum karena jual beli, hibah, atau waris.',
         'cta_url' => 'kontak.php#cabang',
         'cta'     => 'Ajukan di Loket Cabang',
@@ -260,43 +288,43 @@ $galleryPhotos = [
     [
         'album'   => 'Pemasangan Pipa HDD',
         'title'   => 'Pemasangan Pipa HDD Jl. SL Tobing - Jl. Paseh (Tahap Awal)',
-        'image'   => 'assets/images/web/galeri-pipa-hdd.jpg',
+        'image'   => 'assets/images/web/official/galeri-pipa-hdd.webp',
         'caption' => 'Pekerjaan pemasangan jaringan pipa metode Horizontal Directional Drilling (HDD) di koridor Jl. SL Tobing - Jl. Paseh.',
     ],
     [
         'album'   => 'Pemasangan Pipa HDD',
         'title'   => 'Pengerjaan Jaringan Malam Hari Jl. SL Tobing - Jl. Paseh',
-        'image'   => 'assets/images/web/galeri-pipa-hdd-2.jpg',
+        'image'   => 'assets/images/web/official/galeri-pipa-hdd-2.webp',
         'caption' => 'Pelaksanaan penyambungan jaringan malam hari untuk meminimalkan gangguan lalu lintas dan suplai pelanggan.',
     ],
     [
         'album'   => 'Pemasangan Pipa HDD',
         'title'   => 'Pengawasan Teknis Lapangan Pipa HDD',
-        'image'   => 'assets/images/web/galeri-pipa-hdd-3.jpg',
+        'image'   => 'assets/images/web/official/galeri-pipa-hdd-3.webp',
         'caption' => 'Pengecekan galian dan kelurusan pipa distribusi utama oleh tim teknik Perumda Air Minum Tirta Sukapura.',
     ],
     [
         'album'   => 'Kegiatan Pegawai',
         'title'   => 'Kegiatan Peringatan Kemerdekaan RI PDAM Tirta Sukapura',
-        'image'   => 'assets/images/web/galeri-agustusan.jpg',
+        'image'   => 'assets/images/web/official/galeri-agustusan.webp',
         'caption' => 'Kebersamaan pegawai Perumda Air Minum Tirta Sukapura dalam kegiatan peringatan HUT Kemerdekaan RI.',
     ],
     [
         'album'   => 'Kegiatan Pegawai',
         'title'   => 'Dokumentasi Kegiatan Agustusan Pegawai',
-        'image'   => 'assets/images/web/galeri-agustusan-2.jpg',
+        'image'   => 'assets/images/web/official/galeri-agustusan-2.webp',
         'caption' => 'Rangkaian perlombaan dan silaturahmi antar cabang dan unit kerja Perumda Tirta Sukapura.',
     ],
     [
         'album'   => 'Infrastruktur & Air Baku',
         'title'   => 'Instalasi Pengolahan Air Bersih Tasikmalaya',
-        'image'   => 'assets/images/web/hero-water.jpg',
+        'image'   => 'assets/images/web/hero-water.webp',
         'caption' => 'Pengolahan air minum dari sumber air pegunungan untuk kebutuhan warga Kabupaten dan Kota Tasikmalaya.',
     ],
     [
         'album'   => 'Infrastruktur & Air Baku',
         'title'   => 'Sumber Mata Air Pegunungan Tasikmalaya',
-        'image'   => 'assets/images/web/spring-source.jpg',
+        'image'   => 'assets/images/web/spring-source.webp',
         'caption' => 'Potensi 473 L/detik dari tujuh gugus mata air alami di wilayah Kabupaten Tasikmalaya.',
     ],
 ];

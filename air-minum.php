@@ -38,6 +38,7 @@ $surfaceCapacity = $totalCapacity - $springCapacity;
         <a class="anchor-chip" href="#kapasitas">Kapasitas produksi</a>
         <a class="anchor-chip" href="#distribusi">Sistem distribusi</a>
         <a class="anchor-chip" href="#cakupan">Cakupan pelayanan</a>
+        <a class="anchor-chip" href="#laporan-keuangan">Laporan keuangan</a>
       </div>
     </div>
   </section>
@@ -65,14 +66,7 @@ $surfaceCapacity = $totalCapacity - $springCapacity;
 
       <div class="span-6 start-7">
         <div class="tile__media tile--wide">
-          <img
-            src="assets/images/web/spring-source.jpg"
-            width="1376"
-            height="768"
-            alt="Sumber mata air pegunungan Kabupaten Tasikmalaya"
-            loading="lazy"
-            decoding="async"
-          />
+          <?= renderPicture('assets/images/web/spring-source.webp', 'Sumber mata air pegunungan Kabupaten Tasikmalaya', ['width' => 1200, 'height' => 670, 'loading' => 'lazy', 'decoding' => 'async']) ?>
         </div>
       </div>
     </div>
@@ -177,6 +171,46 @@ $surfaceCapacity = $totalCapacity - $springCapacity;
             <?php endforeach; ?>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Laporan Keuangan & Transparansi -->
+  <section id="laporan-keuangan" class="section section--flow" aria-labelledby="laporan-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-4">
+        <div class="section-head">
+          <h2 id="laporan-h">Laporan keuangan &amp; akuntabilitas publik</h2>
+          <p>Ringkasan pengelolaan keuangan BUMD Pemerintah Kabupaten Tasikmalaya serta layanan informasi publik PPID.</p>
+        </div>
+        <p class="muted">Dokumen laporan kinerja tahunan, pengawasan satuan intern (SPI), serta rincian tarif air resmi dapat diakses publik atau dimintakan melalui Bagian Keuangan &amp; Hubungan Pelanggan Kantor Pusat.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="tarif.php#tarif-air">Lihat tarif resmi 2025</a>
+          <a class="btn btn--secondary" href="kontak.php#formulir-h">Hubungi Kantor Pusat</a>
+        </div>
+      </div>
+
+      <div class="span-6 start-7">
+        <div class="card">
+          <h3>Indikator Transparansi Perusahaan</h3>
+          <ul class="rows">
+            <li>
+              <span class="rows__name">Satuan Pengawas Intern (SPI)</span>
+              <span class="rows__value">Aktif</span>
+              <p>Pengawasan bidang umum, keuangan, dan teknik distribusi.</p>
+            </li>
+            <li>
+              <span class="rows__name">Bagian Keuangan &amp; Anggaran</span>
+              <span class="rows__value">Kantor Pusat</span>
+              <p>Akuntansi, anggaran, kas, serta pelaporan kinerja tahunan BUMD.</p>
+            </li>
+            <li>
+              <span class="rows__name">Monitoring Pendapatan (SIMPADU)</span>
+              <span class="rows__value">Real-time</span>
+              <p>Terintegrasi melalui aplikasi Dashboard Billing Tirta Sukapura.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>

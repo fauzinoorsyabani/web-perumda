@@ -7,7 +7,7 @@ require_once __DIR__ . '/config/seo.php';
 $baseUrl = getSiteBaseUrl();
 $activePage = 'tarif';
 $pageTitle = 'Tarif Air 2025, Klasifikasi Pelanggan, Biaya Pemasangan & Mitra Bayar | ' . $officeInfo['name'];
-$pageDescription = 'Daftar resmi Klasifikasi Pelanggan, Tarif Air 2025, Biaya Pemasangan Sambungan Baru (Sambar), Simulasi Estimasi Tagihan, dan Mitra Pembayaran Perumda Air Minum Tirta Sukapura.';
+$pageDescription = 'Daftar resmi Klasifikasi Pelanggan, Tarif Air 2025, Biaya Pemasangan Sambungan Baru (Sambar), Simulasi Estimasi Tagihan, dan 19 Mitra Pembayaran Perumda Air Minum Tirta Sukapura.';
 $canonicalPath = '/tarif.php';
 $extraSchemas = [
     buildBreadcrumbSchema([
@@ -17,6 +17,8 @@ $extraSchemas = [
 ];
 
 require_once __DIR__ . '/includes/header.php';
+
+$partnerGroups = ['Semua', 'Bank & Mobile Banking', 'Loket & Ritel', 'E-Commerce & E-Wallet'];
 ?>
 
 <main id="top">
@@ -28,7 +30,7 @@ require_once __DIR__ . '/includes/header.php';
         <span>Tarif</span>
       </nav>
       <h1 id="tarif-page-h" class="inner-hero__title">Tarif air 2025, klasifikasi, dan biaya pasang baru</h1>
-      <p class="inner-hero__lead">Rincian resmi golongan pelanggan, tabel tarif rekening air, biaya pemasangan sambungan baru, simulasi estimasi bulanan, dan mitra pembayaran.</p>
+      <p class="inner-hero__lead">Rincian resmi golongan pelanggan, tabel tarif rekening air, biaya pemasangan sambungan baru, simulasi estimasi bulanan, dan mitra pembayaran resmi.</p>
       <div class="anchor-strip">
         <a class="anchor-chip" href="#tarif-air">Tarif air 2025</a>
         <a class="anchor-chip" href="#klasifikasi">Klasifikasi pelanggan</a>
@@ -53,11 +55,11 @@ require_once __DIR__ . '/includes/header.php';
       <button
         type="button"
         class="doc-trigger"
-        data-lightbox="assets/images/official/tarif-air-2025.png"
+        data-lightbox="assets/images/web/official/tarif-air-2025.avif"
         data-caption="Daftar Resmi Tarif Air 2025 Perumda Air Minum Tirta Sukapura"
         aria-label="Perbesar tabel tarif air 2025"
       >
-        <img src="assets/images/official/tarif-air-2025.png" alt="Tabel Tarif Air 2025 Perumda Air Minum Tirta Sukapura" loading="lazy" decoding="async" />
+        <?= renderPicture('assets/images/web/official/tarif-air-2025.webp', 'Tabel Tarif Air 2025 Perumda Air Minum Tirta Sukapura', ['loading' => 'lazy', 'decoding' => 'async']) ?>
       </button>
     </div>
   </section>
@@ -73,11 +75,11 @@ require_once __DIR__ . '/includes/header.php';
         <button
           type="button"
           class="doc-trigger"
-          data-lightbox="assets/images/official/klasifikasi.jpg"
+          data-lightbox="assets/images/web/official/klasifikasi.avif"
           data-caption="Klasifikasi Golongan Pelanggan Perumda Air Minum Tirta Sukapura"
           aria-label="Perbesar tabel klasifikasi pelanggan"
         >
-          <img src="assets/images/official/klasifikasi.jpg" alt="Klasifikasi Pelanggan Perumda Tirta Sukapura" loading="lazy" decoding="async" />
+          <?= renderPicture('assets/images/web/official/klasifikasi.webp', 'Klasifikasi Pelanggan Perumda Tirta Sukapura', ['loading' => 'lazy', 'decoding' => 'async']) ?>
         </button>
       </div>
 
@@ -89,11 +91,11 @@ require_once __DIR__ . '/includes/header.php';
         <button
           type="button"
           class="doc-trigger"
-          data-lightbox="assets/images/official/biaya-sambar.png"
+          data-lightbox="assets/images/web/official/biaya-sambar.avif"
           data-caption="Tarif Pemasangan Sambungan Baru (Sambar) Perumda Air Minum Tirta Sukapura"
           aria-label="Perbesar tabel biaya pemasangan baru"
         >
-          <img src="assets/images/official/biaya-sambar.png" alt="Tarif Pemasangan Sambungan Baru Perumda Tirta Sukapura" loading="lazy" decoding="async" />
+          <?= renderPicture('assets/images/web/official/biaya-sambar.webp', 'Tarif Pemasangan Sambungan Baru Perumda Tirta Sukapura', ['loading' => 'lazy', 'decoding' => 'async']) ?>
         </button>
       </div>
     </div>
@@ -157,22 +159,40 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- 4. Mitra Pembayaran -->
+  <!-- 4. Mitra Pembayaran Rekening Air (Separated Individual Icon Cards — ZERO Poster) -->
   <section id="mitra" class="section section--flow ground-surface" aria-labelledby="mitra-h">
     <div class="wrap stack-6">
-      <div class="section-head">
-        <h2 id="mitra-h">Mitra pembayaran rekening air</h2>
-        <p>Daftar resmi bank, mobile banking, dan kanal loket pembayaran rekening Perumda Air Minum Tirta Sukapura.</p>
+      <div class="section-head section-head--split">
+        <div>
+          <h2 id="mitra-h">Mitra pembayaran rekening air</h2>
+          <p>Bayar tagihan air melalui masing-masing bank, aplikasi mobile banking, loket ritel, dan e-commerce resmi berikut.</p>
+        </div>
+
+        <div class="filter-bar" data-filter-group="partner-dir" role="group" aria-label="Saring kanal pembayaran">
+          <?php foreach ($partnerGroups as $idx => $grp): ?>
+            <?php $val = ($grp === 'Semua') ? 'all' : $grp; ?>
+            <button
+              type="button"
+              data-filter-val="<?= e($val) ?>"
+              aria-pressed="<?= $idx === 0 ? 'true' : 'false' ?>"
+              class="filter-btn<?= $idx === 0 ? ' is-active' : '' ?>"
+            ><?= e($grp) ?></button>
+          <?php endforeach; ?>
+        </div>
       </div>
-      <button
-        type="button"
-        class="doc-trigger"
-        data-lightbox="assets/images/official/mitra-pembayaran.png"
-        data-caption="Daftar Mitra Pembayaran Resmi Perumda Air Minum Tirta Sukapura"
-        aria-label="Perbesar poster mitra pembayaran"
-      >
-        <img src="assets/images/official/mitra-pembayaran.png" alt="Mitra Pembayaran Rekening Air Perumda Tirta Sukapura" loading="lazy" decoding="async" />
-      </button>
+
+      <div class="ss-partner-grid">
+        <?php foreach ($paymentPartnersCatalog as $partner): ?>
+          <article class="ss-partner-card" data-filter-item="partner-dir" data-filter-cat="<?= e($partner['group']) ?>">
+            <div class="ss-partner-card__logo">
+              <?= renderPicture($partner['logo'], 'Logo resmi ' . $partner['name'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e($partner['fallback']) . "'"]) ?>
+            </div>
+            <h3 class="ss-partner-card__name"><?= e($partner['name']) ?></h3>
+            <p class="ss-partner-card__meta"><?= e($partner['channel']) ?></p>
+            <span class="ss-partner-card__badge"><?= e($partner['group']) ?></span>
+          </article>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
 </main>

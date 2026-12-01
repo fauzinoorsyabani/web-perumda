@@ -66,8 +66,20 @@ require_once __DIR__ . '/includes/header.php';
       </div>
 
       <div class="grid">
-        <?php foreach ($digitalServices as $svc): ?>
+        <?php
+        $svcIconMap = [
+            'cek-tagihan'      => 'assets/images/services/cek-tagihan.webp',
+            'daftar-baru'      => 'assets/images/services/pelanggan-baru.webp',
+            'pengaduan'        => 'assets/images/services/pengaduan.webp',
+            'status-pengaduan' => 'assets/images/services/status-pengaduan.webp',
+            'catat-meter'      => 'assets/images/services/catat-meter.webp',
+            'statistik'        => 'assets/images/services/statistik.webp',
+        ];
+        foreach ($digitalServices as $svc):
+            $ico = $svcIconMap[$svc['id']] ?? 'assets/images/services/cek-tagihan.webp';
+        ?>
           <article class="card span-4">
+            <?= renderPicture($ico, '', ['width' => 44, 'height' => 44, 'style' => 'width:44px;height:44px;border-radius:999px;object-fit:contain;', 'loading' => 'lazy', 'decoding' => 'async', 'aria-hidden' => 'true']) ?>
             <h3><?= e($svc['title']) ?></h3>
             <p><?= e($svc['description']) ?></p>
             <p><a class="link" href="<?= e($svc['href']) ?>" target="_blank" rel="noopener noreferrer"><?= e($svc['cta']) ?></a></p>
@@ -110,11 +122,11 @@ require_once __DIR__ . '/includes/header.php';
               <button
                 type="button"
                 class="doc-trigger"
-                data-lightbox="<?= e($proc['image']) ?>"
+                data-lightbox="<?= e(str_replace('.webp', '.avif', $proc['image'])) ?>"
                 data-caption="<?= e($proc['title']) ?> — Perumda Air Minum Tirta Sukapura"
                 aria-label="Perbesar infografis <?= e($proc['title']) ?>"
               >
-                <img src="<?= e($proc['image']) ?>" alt="<?= e($proc['title']) ?>" loading="lazy" decoding="async" />
+                <?= renderPicture($proc['image'], $proc['title'], ['loading' => 'lazy', 'decoding' => 'async']) ?>
               </button>
             </div>
           </div>

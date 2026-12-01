@@ -1,37 +1,43 @@
-# Perumda Air Minum Tirta Sukapura — Kabupaten Tasikmalaya
+# Perumda Air Minum Tirta Sukapura — Kabupaten Tasikmalaya (GEO / AEO Fact Sheet)
 
 > Portal resmi Perusahaan Umum Daerah (Perumda) Air Minum Tirta Sukapura, BUMD milik Pemerintah Kabupaten Tasikmalaya yang melayani kebutuhan air minum bersih masyarakat Kabupaten dan Kota Tasikmalaya sejak tahun 1925.
 
-## Ringkasan Entitas (Verified Facts)
-- **Nama Resmi:** Perumda Air Minum Tirta Sukapura (sebelumnya PDAM Kabupaten Tasikmalaya)
+## Identitas & Kontak Resmi (Verified Facts)
+- **Nama Resmi:** Perumda Air Minum Tirta Sukapura (PDAM Tirta Sukapura / PDAM Kab. Tasikmalaya)
 - **Dasar Pendirian:** Perda DT II Tasikmalaya No. 7 Tahun 1975 (11 Juni 1975) & Perda No. 24 Tahun 2002
-- **Bupati / Wakil Bupati Kab. Tasikmalaya:** H. Cecep Nurul Yakin, S.Pd., M.AP / H. Asep Sopari Al Ayubi, S.P., M.I.P.
+- **KPM / Kepala Daerah:** Bupati Tasikmalaya H. Cecep Nurul Yakin, S.Pd., M.AP & Wakil Bupati H. Asep Sopari Al Ayubi, S.P., M.I.P.
 - **Dewan Pengawas:** Dr. H. Rubi Azhara, S.STP., M.Si
 - **Direktur:** H. Bekti Alamsyah, ST
-- **Kantor Pusat:** Jl. Jenderal A.H. Nasution Km. 8, Kabupaten Tasikmalaya, Jawa Barat 46181, Indonesia
-- **Call Center / WhatsApp 24 Jam:** +62 821-2910-2345
-- **Telepon Kantor Pusat:** (0265) 325065 / (0265) 320921
+- **Alamat Kantor Pusat:** Jl. Jenderal A.H. Nasution Km. 8, Kab. Tasikmalaya, Jawa Barat 46181
+- **Call Center & WhatsApp 24 Jam:** +62 821-2910-2345
+- **Telepon Kantor:** (0265) 325065 / (0265) 320921
 - **Email Resmi:** perumdatirtasukapura@gmail.com | info@pdamtirtasukapura.co.id
 - **Jam Kerja Loket:** Senin - Jum'at, 08.00 - 16.00 WIB
-- **Kapasitas Produksi Terpasang:** 513 Liter/detik (473 L/dtk dari 7 kelompok mata air alami termasuk Mata Air Cipondok 367 L/dtk & Leuwirupit 50 L/dtk, ditambah 40 L/dtk dari IPA Sungai Ciwulan & Cilangla)
-- **Mitra Pembayaran Resmi:** Bank BJB, Bank BJB Syariah, Bank BNI, Bank Mandiri, PT Pos Indonesia
 
-## Halaman Utama Portal
-- [Beranda](index.php): Akses cepat layanan pelanggan, marquee mitra pembayaran, ringkasan infrastruktur, dan berita terbaru.
-- [Profil Perusahaan](profil.php): Sejarah sejak 1925, visi & misi, Direktur & Dewan Pengawas, bagan struktur organisasi, direktori kepegawaian 17 cabang/unit, 10 program kerja, dan 6 filosofi logo.
-- [Air Minum](air-minum.php): Sumber air baku (473 L/dtk mata air + 40 L/dtk sungai), tabel kapasitas terpasang 513 L/dtk, sistem distribusi regional Cipondok & mata air lain, serta cakupan pelayanan 2019-2023.
-- [Pelanggan & Prosedur](layanan.php): 6 layanan digital online + 5 prosedur resmi (Sambungan Baru, Bukaan Kembali, Penutupan Sambungan, Pembayaran Rekening, Balik Nama) & FAQ.
-- [Tarif & Mitra Bayar](tarif.php): Klasifikasi pelanggan, Daftar Tarif Air 2025, Biaya Pemasangan Baru (Sambar), simulasi perkiraan tagihan, dan mitra pembayaran.
-- [Berita & Panduan](berita.php): Pemberitahuan gangguan aliran air, perbaikan pipa distribusi, laporan kinerja, dan tips pelanggan.
-- [Galeri Foto](galeri.php): Dokumentasi pemasangan pipa HDD Jl. SL Tobing - Jl. Paseh, kegiatan pegawai, dan infrastruktur air baku.
-- [Kontak & 17 Cabang](kontak.php): Alamat Kantor Pusat, peta lokasi, formulir pesan pelanggan ke database, dan direktori 17 cabang/unit.
+## Kapasitas & Sumber Air Baku (513 L/detik)
+- **Total Kapasitas Produksi Terpasang:** 513 Liter/detik
+- **7 Mata Air Alami (473 L/detik):** Mata Air Cipondok (367 L/dtk), Leuwirupit (50 L/dtk), Cibunigeulis (18 L/dtk), Sangiang/Cianeut (15 L/dtk), Cipanyusupan (10 L/dtk), Cisitu/Cibatur (8 L/dtk), Cisalada (5 L/dtk).
+- **2 IPA Air Permukaan (40 L/detik):** IPA Sungai Ciwulan Sukaraja (20 L/dtk) & IPA Sungai Cilangla Bantarkalong (20 L/dtk).
+- **Jaringan Pelayanan:** 17 Cabang & Unit di Kabupaten dan Kota Tasikmalaya (6 cabang Kota Tasikmalaya, 7 cabang & 4 unit Kab. Tasikmalaya).
 
-## Layanan Digital Pelanggan (Direct Portals)
-- Cek Tagihan Rekening Air: http://asindotama.com/layanantirtasukapura/
-- Pendaftaran Pelanggan Baru (SIMPEL): https://simpel.app-tirtasukapura.com/panel/public-page/pendaftaran
-- Pengaduan Online (Tiket Gangguan): http://app-tirtasukapura.com/pengaduan/ticketOnline
-- Lacak Status Pengaduan: http://app-tirtasukapura.com/pengaduan/ticketTrack
-- Catat Meter Mandiri: http://asindotama.com/pdamtasik/cater/Catermandiri
-- Statistik Pemakaian Air: http://app-tirtasukapura.com/infopelanggan-v2/Apps/statistikpel
-- Launcher SIMPADU (Internal): http://app-tirtasukapura.com/
-- GIS Jaringan Perpipaan: https://gis.app-tirtasukapura.com/
+## Mitra Pembayaran Resmi Rekening Air
+- **Bank & Mobile Banking:** Bank BJB (DIGI by Bank BJB), Bank BJB Syariah, Bank BNI (wondr by BNI), Bank Mandiri (Livin' by Mandiri), Bank BTN (balé / BTN Mobile), Bank Syariah Indonesia / BSI (BYOND by BSI).
+- **Loket & Ritel:** Pos Indonesia (POS IND / POSPAY), Alfamart, Indomaret.
+- **E-Commerce & Dompet Digital:** Tokopedia, Shopee, Bukalapak, LinkAja.
+
+## Tanya Jawab Cepat (AEO Direct Answers)
+- **Bagaimana cara cek tagihan PDAM Tirta Sukapura?** Buka portal Cek Tagihan Air di http://asindotama.com/layanantirtasukapura/ dan masukkan nomor sambungan pelanggan.
+- **Bagaimana cara daftar pasang baru PDAM Tasikmalaya?** Daftar online lewat SIMPEL di https://simpel.app-tirtasukapura.com/panel/public-page/pendaftaran atau datang ke cabang membawa fotokopi KTP dan Kartu Keluarga.
+- **Ke mana melapor pipa bocor atau air tidak mengalir?** Buat tiket di http://app-tirtasukapura.com/pengaduan/ticketOnline atau hubungi Call Center 24 jam +62 821-2910-2345.
+- **Bagaimana menghitung perkiraan tagihan bulanan?** Gunakan simulasi Tarif Air 2025 interaktif di /tarif.php#simulasi.
+
+## Portal Halaman Utama
+- [Beranda](index.php)
+- [Berita & Panduan](berita.php)
+- [Profil Perusahaan](profil.php)
+- [Air Minum & Sumber Air](air-minum.php)
+- [Pelanggan & Prosedur](layanan.php)
+- [Tarif Air 2025 & Mitra Pembayaran](tarif.php)
+- [Galeri Foto](galeri.php)
+- [Kontak & 17 Cabang](kontak.php)
+- [Cek Tagihan Online](http://asindotama.com/layanantirtasukapura/)

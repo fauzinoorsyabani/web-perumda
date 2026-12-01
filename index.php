@@ -4,11 +4,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
 
+$baseUrl = getSiteBaseUrl();
 $activePage = 'beranda';
 $pageTitle = 'Perumda Air Minum Tirta Sukapura · Air bersih Tasikmalaya';
-$pageDescription = 'Layanan air minum bersih Perumda Tirta Sukapura Tasikmalaya: cek tagihan air, daftar sambungan baru SIMPEL, lapor gangguan 24 jam, Launcher SIMPADU, dan 17 cabang pelayanan.';
+$pageDescription = 'Portal resmi Perumda Air Minum Tirta Sukapura (PDAM Tasikmalaya): cek tagihan air online, daftar sambungan baru SIMPEL, lapor gangguan 24 jam, catat meter mandiri, tarif air 2025, dan 17 cabang.';
 $canonicalPath = '/';
 $extraSchemas = [
+    buildServiceCatalogSchema($officeInfo, $baseUrl),
     buildFaqSchema($faqs),
 ];
 
@@ -16,33 +18,17 @@ require_once __DIR__ . '/includes/header.php';
 
 $homeNews = array_slice($newsItems, 0, 3);
 
-$bankPaymentLogos = [
-    ['name' => 'Bank BJB', 'logo' => 'assets/images/partners/bank-bjb.png'],
-    ['name' => 'Bank BJB Syariah', 'logo' => 'assets/images/partners/bjb-syariah.png'],
-    ['name' => 'Bank BNI', 'logo' => 'assets/images/partners/bank-bni.png'],
-    ['name' => 'Bank Mandiri', 'logo' => 'assets/images/partners/bank-mandiri.png'],
-    ['name' => 'Bank Syariah Indonesia', 'logo' => 'assets/images/partners/bsi.png'],
-    ['name' => 'Bank BTN', 'logo' => 'assets/images/partners/bank-btn.png'],
-    ['name' => 'POS IND', 'logo' => 'assets/images/partners/pos-ind.png'],
-    ['name' => 'Tokopedia', 'logo' => 'assets/images/partners/tokopedia.png'],
-    ['name' => 'Shopee', 'logo' => 'assets/images/partners/shopee.png'],
-    ['name' => 'Bukalapak', 'logo' => 'assets/images/partners/bukalapak.png'],
-    ['name' => 'LinkAja', 'logo' => 'assets/images/partners/linkaja.png'],
-    ['name' => 'Alfamart', 'logo' => 'assets/images/partners/alfamart.png'],
-    ['name' => 'Indomaret', 'logo' => 'assets/images/partners/indomaret.png'],
-];
-
-$simpaduApps = [
-    ['name' => 'Billing App', 'desc' => 'Pembayaran rekening', 'icon' => 'assets/images/simpadu/billing.png', 'url' => 'http://app-tirtasukapura.com/billing_tasik/'],
-    ['name' => 'Monitoring Billing', 'desc' => 'Pendapatan rekening', 'icon' => 'assets/images/simpadu/monitoring-billing.png', 'url' => 'http://app-tirtasukapura.com/dashboard_billing_tasik'],
-    ['name' => 'Baca Meter', 'desc' => 'Evaluasi cater', 'icon' => 'assets/images/simpadu/baca-meter.png', 'url' => 'http://app-tirtasukapura.com/cater'],
-    ['name' => 'SIMPEL', 'desc' => 'Pelanggan baru', 'icon' => 'assets/images/simpadu/simpel.png', 'url' => 'https://simpel.app-tirtasukapura.com'],
-    ['name' => 'SIAP', 'desc' => 'Absensi pegawai', 'icon' => 'assets/images/simpadu/siap.png', 'url' => 'http://app-tirtasukapura.com/app_kepeg'],
-    ['name' => 'GIS Jaringan', 'desc' => 'Peta pipa & aset', 'icon' => 'assets/images/simpadu/gis.png', 'url' => 'https://gis.app-tirtasukapura.com'],
-    ['name' => 'Simentor', 'desc' => 'Inventori gudang', 'icon' => 'assets/images/simpadu/simentor.png', 'url' => 'https://sukapura.erpsystempdam.com/inventori/sukapura/auth/login'],
-    ['name' => 'Simba', 'desc' => 'Barang & aset', 'icon' => 'assets/images/simpadu/simba.png', 'url' => 'https://manajemen-aset.app-tirtasukapura.com/panel/auth'],
-    ['name' => 'Website PDAM', 'desc' => 'Portal informasi', 'icon' => 'assets/images/simpadu/website-pdam.png', 'url' => 'https://www.perumdaairminumtirtasukapura.com/'],
-    ['name' => 'Android App', 'desc' => 'Aurora Cater & D2D', 'icon' => 'assets/images/simpadu/android-app.png', 'url' => 'https://play.google.com/store/apps/details?id=com.aurora.tsk'],
+$publicDigitalApps = [
+    ['name' => 'Cek Tagihan Air',     'desc' => 'Info rekening bulanan',   'icon' => 'assets/images/services/cek-tagihan.webp',      'url' => $officeInfo['bill_url']],
+    ['name' => 'Daftar Baru SIMPEL',  'desc' => 'Pasang sambungan baru',   'icon' => 'assets/images/simpadu/simpel.webp',            'url' => $officeInfo['simpel_url']],
+    ['name' => 'Pengaduan Online',    'desc' => 'Lapor pipa bocor 24 jam', 'icon' => 'assets/images/services/pengaduan.webp',        'url' => $officeInfo['complaint_url']],
+    ['name' => 'Status Pengaduan',    'desc' => 'Lacak progres tiket',     'icon' => 'assets/images/services/status-pengaduan.webp', 'url' => $officeInfo['track_url']],
+    ['name' => 'Catat Meter Mandiri', 'desc' => 'Kirim foto angka meter',  'icon' => 'assets/images/services/catat-meter.webp',      'url' => $officeInfo['meter_url']],
+    ['name' => 'Statistik Pemakaian', 'desc' => 'Grafik kubikasi air m³',  'icon' => 'assets/images/services/statistik.webp',        'url' => $officeInfo['stats_url']],
+    ['name' => 'GIS Jaringan Pipa',   'desc' => 'Peta cakupan distribusi', 'icon' => 'assets/images/simpadu/gis.webp',               'url' => $officeInfo['gis_url']],
+    ['name' => 'Tarif Air 2025',      'desc' => 'Simulasi tagihan m³',     'icon' => 'assets/images/simpadu/billing.webp',           'url' => 'tarif.php#simulasi'],
+    ['name' => '5 Prosedur Resmi',    'desc' => 'Balik nama & bukaan',     'icon' => 'assets/images/simpadu/website-pdam.webp',      'url' => 'layanan.php#prosedur'],
+    ['name' => 'Cari 17 Cabang',      'desc' => 'Lokasi loket terdekat',   'icon' => 'assets/images/simpadu/android-app.webp',       'url' => 'kontak.php#cabang'],
 ];
 ?>
 
@@ -54,7 +40,7 @@ $simpaduApps = [
         <div class="ss-hero__top">
           <p class="ss-kicker">Perumda Air Minum Tirta Sukapura &middot; Tasikmalaya</p>
           <h1 id="hero-h">Air bersih.<br /><span class="ss-grad">Mengalir pasti.</span></h1>
-          <p class="ss-hero__lead">513 liter/detik dari sembilan sumber air baku pegunungan, siap diakses lewat 17 cabang dan portal digital 24 jam.</p>
+          <p class="ss-hero__lead">513 liter/detik dari sembilan sumber air baku pegunungan, melayani warga lewat 17 cabang dan portal digital 24 jam.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="<?= e($officeInfo['bill_url']) ?>" target="_blank" rel="noopener noreferrer">Cek tagihan air</a>
             <a class="btn btn--secondary" href="<?= e($officeInfo['simpel_url']) ?>" target="_blank" rel="noopener noreferrer">Daftar sambungan baru</a>
@@ -67,11 +53,15 @@ $simpaduApps = [
           <div class="ss-company-visual__glow" aria-hidden="true"></div>
           <div class="ss-company-visual__backplate" aria-hidden="true"></div>
           <figure class="ss-company-visual__frame">
-            <img src="assets/images/web/company-hq.jpg" width="1408" height="768" alt="Ilustrasi arsitektur Kantor Pusat Perumda Air Minum Tirta Sukapura berlatar pegunungan Tasikmalaya" fetchpriority="high" />
+            <picture>
+              <source srcset="assets/images/web/company-hq-640.avif 640w, assets/images/web/company-hq.avif 1280w" sizes="(max-width: 960px) 100vw, 560px" type="image/avif" />
+              <source srcset="assets/images/web/company-hq-640.webp 640w, assets/images/web/company-hq.webp 1280w" sizes="(max-width: 960px) 100vw, 560px" type="image/webp" />
+              <img src="assets/images/web/company-hq.jpg" width="1280" height="698" alt="Ilustrasi gedung Kantor Pusat Perumda Air Minum Tirta Sukapura berlatar pegunungan Tasikmalaya" fetchpriority="high" decoding="async" />
+            </picture>
           </figure>
           <span class="ss-company-visual__pill">Kantor Pusat &middot; Tasikmalaya</span>
           <div class="ss-company-visual__badge">
-            <img src="assets/images/simpadu/pdam-tasikmalaya.jpg" width="80" height="80" alt="Lambang Perumda Tirta Sukapura" />
+            <?= renderPicture('assets/images/simpadu/pdam-tasikmalaya.webp', 'Lambang Perumda Tirta Sukapura', ['width' => 80, 'height' => 80, 'decoding' => 'async']) ?>
             <div>
               <strong>513 L/detik &middot; 17 Cabang</strong>
               <span>Melayani sejak 1925</span>
@@ -80,27 +70,8 @@ $simpaduApps = [
         </div>
       </div>
 
-      <!-- 2. BANK & KANAL PEMBAYARAN AUTO-MARQUEE (Right-to-Left + Blurred Input/Output Edges) -->
-      <div class="ss-marquee-band" style="margin-top: 52px; border-radius: 24px; border: 1px solid var(--hair); background: rgba(255,255,255,0.86); padding: 20px 0 22px;" aria-label="Kanal pembayaran bank dan mitra digital">
-        <div style="padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;">
-          <span class="ss-marquee-label">Bayar Tagihan Lewat Bank &amp; Mitra Resmi</span>
-          <a class="link" style="font-size: 14px;" href="tarif.php#mitra">Semua kanal</a>
-        </div>
-        <div class="ss-marquee-shell" style="--marquee-edge: #ffffff; --marquee-dur: 28s;">
-          <div class="ss-marquee-track">
-            <?php for ($loop = 0; $loop < 2; $loop++): ?>
-              <?php foreach ($bankPaymentLogos as $bank): ?>
-                <div class="ss-logo-pill"<?= $loop === 1 ? ' aria-hidden="true"' : '' ?>>
-                  <img src="<?= e($bank['logo']) ?>" alt="<?= $loop === 1 ? '' : e($bank['name']) ?>" loading="eager" decoding="async" />
-                </div>
-              <?php endforeach; ?>
-            <?php endfor; ?>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. ELEVATED STUDIO SHOWCASE FRAME (Layanan · Launcher SIMPADU · Infrastruktur) -->
-      <div class="ss-stage" aria-label="Portal layanan, Launcher SIMPADU, dan infrastruktur">
+      <!-- 2. ELEVATED STUDIO SHOWCASE FRAME (Layanan · Semua Kanal · Infrastruktur) -->
+      <div class="ss-stage" style="margin-top: 64px;" aria-label="Portal layanan, semua kanal, dan infrastruktur">
         <div class="ss-stage__bar">
           <div class="ss-stage__dots" aria-hidden="true"><i></i><i></i><i></i></div>
           <span class="ss-stage__title" id="ss-stage-label">Tirta Sukapura &middot; Portal Pelanggan &middot; 6 layanan online</span>
@@ -112,10 +83,10 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="<?= e($officeInfo['bill_url']) ?>" target="_blank" rel="noopener noreferrer">
             <div class="ss-mosaic-card__head"><span>01 &middot; TAGIHAN</span><span>ONLINE</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/img/photo-f196551754-960.jpg" width="960" height="1433" alt="Segelas air minum jernih siap konsumsi" loading="lazy" />
+              <?= renderPicture('assets/img/photo-f196551754-500.jpg', 'Segelas air minum jernih siap konsumsi', ['width' => 500, 'height' => 746, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <div class="ss-mosaic-card__foot">
-              <img class="ss-service-ico" src="assets/images/services/cek-tagihan.png" width="34" height="34" alt="" aria-hidden="true" />
+              <?= renderPicture('assets/images/services/cek-tagihan.webp', '', ['class' => 'ss-service-ico', 'width' => 34, 'height' => 34, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?>
               <div>
                 <span class="ss-mosaic-card__label">Cek tagihan air</span>
                 <span class="ss-mosaic-card__meta">Kubikasi &amp; status bayar</span>
@@ -126,10 +97,10 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="<?= e($officeInfo['simpel_url']) ?>" target="_blank" rel="noopener noreferrer">
             <div class="ss-mosaic-card__head"><span>02 &middot; SIMPEL</span><span>PASANG BARU</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/img/photo-f194319949-960.jpg" width="960" height="640" alt="Aliran air bersih dari keran rumah tangga" loading="lazy" />
+              <?= renderPicture('assets/img/photo-f194319949-500.jpg', 'Aliran air bersih dari keran rumah tangga', ['width' => 500, 'height' => 333, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <div class="ss-mosaic-card__foot">
-              <img class="ss-service-ico" src="assets/images/services/pelanggan-baru.png" width="34" height="34" alt="" aria-hidden="true" />
+              <?= renderPicture('assets/images/services/pelanggan-baru.webp', '', ['class' => 'ss-service-ico', 'width' => 34, 'height' => 34, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?>
               <div>
                 <span class="ss-mosaic-card__label">Daftar pelanggan baru</span>
                 <span class="ss-mosaic-card__meta">Ajukan pasang meter online</span>
@@ -140,10 +111,10 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="<?= e($officeInfo['complaint_url']) ?>" target="_blank" rel="noopener noreferrer">
             <div class="ss-mosaic-card__head"><span>03 &middot; TIKET</span><span>24 JAM</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/images/web/service-field-split.jpg" width="760" height="640" alt="Petugas teknis memeriksa aliran air" loading="lazy" />
+              <?= renderPicture('assets/images/web/service-field-split.webp', 'Petugas teknis memeriksa aliran air', ['width' => 760, 'height' => 640, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <div class="ss-mosaic-card__foot">
-              <img class="ss-service-ico" src="assets/images/services/pengaduan.png" width="34" height="34" alt="" aria-hidden="true" />
+              <?= renderPicture('assets/images/services/pengaduan.webp', '', ['class' => 'ss-service-ico', 'width' => 34, 'height' => 34, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?>
               <div>
                 <span class="ss-mosaic-card__label">Pengaduan online</span>
                 <span class="ss-mosaic-card__meta">Lapor pipa bocor &amp; lacak tiket</span>
@@ -152,12 +123,13 @@ $simpaduApps = [
           </a>
         </div>
 
-        <!-- Tab 2: LAUNCHER SIMPADU Official App Icons -->
-        <div class="ss-simpadu-grid" data-stage-panel="simpadu" hidden>
-          <?php foreach ($simpaduApps as $app): ?>
-            <a class="ss-simpadu-item" href="<?= e($app['url']) ?>" target="_blank" rel="noopener noreferrer">
+        <!-- Tab 2: Direktori Lengkap Portal Publik Pelanggan -->
+        <div class="ss-simpadu-grid" data-stage-panel="kanal" hidden>
+          <?php foreach ($publicDigitalApps as $app): ?>
+            <?php $isExt = str_starts_with($app['url'], 'http'); ?>
+            <a class="ss-simpadu-item" href="<?= e($app['url']) ?>"<?= $isExt ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
               <span class="ss-simpadu-item__icon">
-                <img src="<?= e($app['icon']) ?>" width="44" height="44" alt="<?= e($app['name']) ?>" loading="lazy" />
+                <?= renderPicture($app['icon'], $app['name'], ['width' => 44, 'height' => 44, 'loading' => 'lazy', 'decoding' => 'async']) ?>
               </span>
               <strong><?= e($app['name']) ?></strong>
               <span><?= e($app['desc']) ?></span>
@@ -170,7 +142,7 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="air-minum.php#distribusi">
             <div class="ss-mosaic-card__head"><span>RESERVOIR</span><span>RESMI</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/images/web/banner-reservoir.jpg" width="1920" height="800" alt="Menara reservoir resmi Perumda Air Minum Tirta Sukapura" loading="lazy" />
+              <?= renderPicture('assets/images/web/banner-reservoir.webp', 'Menara reservoir resmi Perumda Air Minum Tirta Sukapura', ['width' => 1280, 'height' => 533, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <span class="ss-mosaic-card__label">Reservoir Tirta Sukapura</span>
             <span class="ss-mosaic-card__meta">Distribusi ke 17 cabang</span>
@@ -179,7 +151,7 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="air-minum.php#sumber-air">
             <div class="ss-mosaic-card__head"><span>MATA AIR</span><span>473 L/DTK</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/images/web/spring-source.jpg" width="1376" height="768" alt="Aliran mata air pegunungan Tasikmalaya" loading="lazy" />
+              <?= renderPicture('assets/images/web/spring-source-640.jpg', 'Aliran mata air pegunungan Tasikmalaya', ['width' => 640, 'height' => 357, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <span class="ss-mosaic-card__label">7 mata air pegunungan</span>
             <span class="ss-mosaic-card__meta">Cipondok 367 L/dtk</span>
@@ -188,7 +160,7 @@ $simpaduApps = [
           <a class="ss-mosaic-card m-col-4" href="air-minum.php#kapasitas">
             <div class="ss-mosaic-card__head"><span>IPA SUNGAI</span><span>40 L/DTK</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
-              <img src="assets/images/web/hero-water.jpg" width="1376" height="768" alt="Bak instalasi pengolahan air bersih Tasikmalaya" loading="lazy" />
+              <?= renderPicture('assets/images/web/hero-water-640.jpg', 'Bak instalasi pengolahan air bersih Tasikmalaya', ['width' => 640, 'height' => 357, 'loading' => 'lazy', 'decoding' => 'async']) ?>
             </div>
             <span class="ss-mosaic-card__label">Instalasi pengolahan</span>
             <span class="ss-mosaic-card__meta">IPA Sukaraja &amp; Bantarkalong</span>
@@ -198,7 +170,7 @@ $simpaduApps = [
         <!-- Floating Dock Switcher -->
         <div class="ss-stage__dock" role="tablist" aria-label="Pilih tampilan">
           <button type="button" class="ss-dock-btn is-active" role="tab" aria-selected="true" data-stage-tab="layanan" data-stage-title="Tirta Sukapura · Portal Pelanggan · 6 layanan online">Layanan</button>
-          <button type="button" class="ss-dock-btn" role="tab" aria-selected="false" data-stage-tab="simpadu" data-stage-title="Launcher SIMPADU · 10 aplikasi sistem informasi">Launcher SIMPADU</button>
+          <button type="button" class="ss-dock-btn" role="tab" aria-selected="false" data-stage-tab="kanal" data-stage-title="Tirta Sukapura · Semua Kanal Publik Pelanggan">Semua Kanal</button>
           <button type="button" class="ss-dock-btn" role="tab" aria-selected="false" data-stage-tab="infrastruktur" data-stage-title="Tirta Sukapura · Reservoir & Sumber Air 513 L/detik">Infrastruktur</button>
         </div>
       </div>
@@ -216,27 +188,26 @@ $simpaduApps = [
     </div>
   </section>
 
-  <!-- 4. SCROLL-LIT STATEMENT -->
+  <!-- 3. SCROLL-LIT STATEMENT -->
   <section class="ss-statement" id="tentang" aria-label="Pernyataan layanan">
     <div class="wrap--statement">
       <p class="ss-statement__text" data-scroll-lit>Dari mata air Cipondok hingga keran rumah warga. Tujuh belas cabang menjaga <strong>513 liter per detik</strong> air bersih tetap mengalir setiap hari.</p>
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE VISUAL CHAPTERS -->
+  <!-- 4. INTERACTIVE VISUAL CHAPTERS -->
   <section class="ss-chapters ss-ambient--center" id="fitur" aria-label="Infrastruktur dan layanan">
     <div class="wrap">
       <p class="ss-chapters__eyebrow">Yang dikelola Tirta Sukapura</p>
 
       <div class="ss-chapter-stage" id="ss-chapter-stage">
-        <!-- Chapter 0: Official Reservoir -->
         <div class="ss-chapter-panel" data-chapter="0">
           <div class="ss-chapter-visual">
-            <img src="assets/images/web/banner-reservoir.jpg" width="1920" height="800" alt="Reservoir resmi Perumda Air Minum Tirta Sukapura" loading="lazy" />
+            <?= renderPicture('assets/images/web/banner-reservoir.webp', 'Reservoir resmi Perumda Air Minum Tirta Sukapura', ['width' => 1280, 'height' => 533, 'loading' => 'lazy', 'decoding' => 'async']) ?>
           </div>
           <div class="ss-chapter-copy">
             <h2>Cek &amp; bayar dari rumah</h2>
-            <p>Lihat pemakaian bulanan dan lunasi tagihan lewat bank mitra atau e-commerce resmi.</p>
+            <p>Lihat pemakaian bulanan dan lunasi tagihan lewat bank mitra, gerai ritel, atau e-commerce resmi.</p>
             <div class="ss-mini-card">
               <span class="ss-mini-card__label">Layanan digital aktif</span>
               <div class="ss-mini-tags">
@@ -249,10 +220,9 @@ $simpaduApps = [
           </div>
         </div>
 
-        <!-- Chapter 1 -->
         <div class="ss-chapter-panel" data-chapter="1" hidden>
           <div class="ss-chapter-visual">
-            <img src="assets/images/web/spring-source.jpg" width="1376" height="768" alt="Aliran mata air pegunungan jernih di Tasikmalaya" loading="lazy" />
+            <?= renderPicture('assets/images/web/spring-source.webp', 'Aliran mata air pegunungan jernih di Tasikmalaya', ['width' => 1200, 'height' => 670, 'loading' => 'lazy', 'decoding' => 'async']) ?>
           </div>
           <div class="ss-chapter-copy">
             <h2>Tujuh mata air pegunungan</h2>
@@ -268,10 +238,9 @@ $simpaduApps = [
           </div>
         </div>
 
-        <!-- Chapter 2 -->
         <div class="ss-chapter-panel" data-chapter="2" hidden>
           <div class="ss-chapter-visual">
-            <img src="assets/images/web/hero-water.jpg" width="1376" height="768" alt="Bak instalasi pengolahan air bersih" loading="lazy" />
+            <?= renderPicture('assets/images/web/hero-water.webp', 'Bak instalasi pengolahan air bersih', ['width' => 1200, 'height' => 670, 'loading' => 'lazy', 'decoding' => 'async']) ?>
           </div>
           <div class="ss-chapter-copy">
             <h2>Dua instalasi pengolahan</h2>
@@ -286,10 +255,9 @@ $simpaduApps = [
           </div>
         </div>
 
-        <!-- Chapter 3 -->
         <div class="ss-chapter-panel" data-chapter="3" hidden>
           <div class="ss-chapter-visual">
-            <img src="assets/images/web/service-field-split.jpg" width="760" height="640" alt="Petugas teknis lapangan memeriksa jaringan pipa" loading="lazy" />
+            <?= renderPicture('assets/images/web/service-field-split.webp', 'Petugas teknis lapangan memeriksa jaringan pipa', ['width' => 760, 'height' => 640, 'loading' => 'lazy', 'decoding' => 'async']) ?>
           </div>
           <div class="ss-chapter-copy">
             <h2>Penanganan tiket 24 jam</h2>
@@ -306,7 +274,6 @@ $simpaduApps = [
         </div>
       </div>
 
-      <!-- Pagination Dots + Arrows -->
       <div class="ss-dots-bar" role="tablist" aria-label="Pilih bab">
         <button type="button" class="ss-dot is-active" data-chapter-dot="0" aria-label="Bab 1: Cek dan bayar"></button>
         <button type="button" class="ss-dot" data-chapter-dot="1" aria-label="Bab 2: Mata air pegunungan"></button>
@@ -320,7 +287,7 @@ $simpaduApps = [
     </div>
   </section>
 
-  <!-- 6. 3-STEP VISUAL FLOW (With Saved Official SIMPADU Icons) -->
+  <!-- 5. 3-STEP VISUAL FLOW (With Saved Official SIMPADU Icons) -->
   <section class="ss-section" id="alur" aria-labelledby="alur-h">
     <div class="wrap">
       <div class="ss-head">
@@ -333,7 +300,7 @@ $simpaduApps = [
       <div class="ss-grid-3">
         <div class="ss-card">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="ss-step-ico"><img src="assets/images/simpadu/simpel.png" width="32" height="32" alt="" aria-hidden="true" /></span>
+            <span class="ss-step-ico"><?= renderPicture('assets/images/simpadu/simpel.webp', '', ['width' => 32, 'height' => 32, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?></span>
             <span class="ss-card__num">01</span>
           </div>
           <h3>Daftar lewat SIMPEL</h3>
@@ -346,7 +313,7 @@ $simpaduApps = [
 
         <div class="ss-card">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="ss-step-ico"><img src="assets/images/simpadu/gis.png" width="32" height="32" alt="" aria-hidden="true" /></span>
+            <span class="ss-step-ico"><?= renderPicture('assets/images/simpadu/gis.webp', '', ['width' => 32, 'height' => 32, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?></span>
             <span class="ss-card__num">02</span>
           </div>
           <h3>Survei jaringan &amp; RAB</h3>
@@ -359,7 +326,7 @@ $simpaduApps = [
 
         <div class="ss-card">
           <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="ss-step-ico"><img src="assets/images/services/catat-meter.png" width="32" height="32" alt="" aria-hidden="true" /></span>
+            <span class="ss-step-ico"><?= renderPicture('assets/images/services/catat-meter.webp', '', ['width' => 32, 'height' => 32, 'aria-hidden' => 'true', 'loading' => 'lazy', 'decoding' => 'async']) ?></span>
             <span class="ss-card__num">03</span>
           </div>
           <h3>Pemasangan meter air</h3>
@@ -373,7 +340,7 @@ $simpaduApps = [
     </div>
   </section>
 
-  <!-- 7. KABAR TERBARU (Visual-First Photo Cards from Live DB) -->
+  <!-- 6. KABAR TERBARU (Visual-First Photo Cards from Live DB) -->
   <section class="ss-section" id="berita" aria-labelledby="berita-h">
     <div class="wrap">
       <div class="ss-head">
@@ -393,7 +360,7 @@ $simpaduApps = [
           ?>
           <a class="ss-news-card" href="berita-detail.php?slug=<?= urlencode($item['slug']) ?>">
             <div class="ss-news-card__pic">
-              <img src="<?= e($imgSrc) ?>" alt="<?= e($item['title']) ?>" loading="lazy" decoding="async" onerror="this.src='<?= e($fallback) ?>'" />
+              <?= renderPicture($imgSrc, $item['title'], ['loading' => 'lazy', 'decoding' => 'async', 'onerror' => "this.src='" . e($fallback) . "'"]) ?>
             </div>
             <div class="ss-news-card__body">
               <span class="ss-tag<?= $item['category'] === 'Info Gangguan' ? '' : ' ss-tag--acc' ?>" style="width: fit-content;"><?= e($item['category']) ?></span>
@@ -409,10 +376,10 @@ $simpaduApps = [
     </div>
   </section>
 
-  <!-- 8. PARTNER MARQUEE SECTION (Right-to-Left + Blurred Input/Output Corners) -->
+  <!-- 7. PARTNER MARQUEE SECTION (Single Unified Marquee · Right-to-Left · Enlarged Icons · Blurred Edges) -->
   <?php require __DIR__ . '/includes/partner-marquee.php'; ?>
 
-  <!-- 9. CLEAN COLLAPSIBLE FAQ -->
+  <!-- 8. CLEAN COLLAPSIBLE FAQ (AEO Schema Backed) -->
   <section class="ss-section" id="faq" aria-labelledby="faq-h">
     <div class="wrap--narrow">
       <div class="ss-faq-head">

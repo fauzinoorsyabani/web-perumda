@@ -55,7 +55,7 @@ $albums = array_values(array_unique(array_column($galleryPhotos, 'album')));
               aria-label="Perbesar foto <?= e($photo['title']) ?>"
             >
               <div class="tile__media">
-                <img src="<?= e($photo['image']) ?>" alt="<?= e($photo['title']) ?>" loading="lazy" decoding="async" />
+                <?= renderPicture($photo['image'], $photo['title'], ['loading' => 'lazy', 'decoding' => 'async']) ?>
               </div>
               <p class="t-label muted"><?= e($photo['album']) ?></p>
               <div class="tile__head">

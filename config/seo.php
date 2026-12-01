@@ -7,32 +7,122 @@ declare(strict_types=1);
 
 function getSiteBaseUrl(): string
 {
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-    $host   = $_SERVER['HTTP_HOST'] ?? 'www.perumdaairminumtirtasukapura.com';
-    $script = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
-    $basePath = rtrim($script, '/');
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https'
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+        || getenv('VERCEL') === '1';
+    $scheme = $isHttps ? 'https' : 'http';
+    $host   = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'www.perumdaairminumtirtasukapura.com';
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+    // Normalize /admin basePath back to site root when called inside admin pages
+    if ($scriptDir === '/admin' || str_starts_with($scriptDir, '/admin/')) {
+        $scriptDir = '';
+    }
+    $basePath = rtrim($scriptDir, '/');
     return $scheme . '://' . $host . ($basePath === '' ? '' : $basePath);
+}
+
+function assetVersion(string $relativePath): string
+{
+    $full = __DIR__ . '/../' . ltrim($relativePath, '/');
+    $ver = is_file($full) ? (string) @filemtime($full) : '1';
+    return $relativePath . '?v=' . $ver;
+}
+
+/**
+ * Render gambar optimal: sajikan AVIF lebih dulu lalu fallback WebP/JPEG via <picture>.
+ */
+function renderPicture(string $src, string $alt, array $attrs = []): string
+{
+    $root = dirname(__DIR__) . DIRECTORY_SEPARATOR;
+    $clean = ltrim($src, '/');
+    $dot = strrpos($clean, '.');
+    $stem = $dot !== false ? substr($clean, 0, $dot) : $clean;
+    $avif = $stem . '.avif';
+    $webp = $stem . '.webp';
+
+    $hasAvif = !str_starts_with($src, 'http') && is_file($root . $avif);
+    $hasWebp = !str_starts_with($src, 'http') && is_file($root . $webp);
+    $imgSrc  = $hasWebp ? $webp : $src;
+
+    $attrStr = '';
+    foreach ($attrs as $k => $v) {
+        if ($v === null || $v === false) {
+            continue;
+        }
+        if ($v === true) {
+            $attrStr .= ' ' . htmlspecialchars((string) $k, ENT_QUOTES, 'UTF-8');
+        } else {
+            $attrStr .= ' ' . htmlspecialchars((string) $k, ENT_QUOTES, 'UTF-8')
+                . '="' . htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8') . '"';
+        }
+    }
+
+    $escAlt = htmlspecialchars($alt, ENT_QUOTES, 'UTF-8');
+    $escSrc = htmlspecialchars($imgSrc, ENT_QUOTES, 'UTF-8');
+    $imgTag = "<img src=\"{$escSrc}\" alt=\"{$escAlt}\"{$attrStr} />";
+
+    if (!$hasAvif && !$hasWebp) {
+        return $imgTag;
+    }
+
+    $sources = '';
+    if ($hasAvif) {
+        $sources .= '<source srcset="' . htmlspecialchars($avif, ENT_QUOTES, 'UTF-8') . '" type="image/avif" />';
+    }
+    if ($hasWebp && $imgSrc !== $webp) {
+        $sources .= '<source srcset="' . htmlspecialchars($webp, ENT_QUOTES, 'UTF-8') . '" type="image/webp" />';
+    }
+    return "<picture>{$sources}{$imgTag}</picture>";
+}
+
+function enableFastHttpResponse(): void
+{
+    if (headers_sent()) {
+        return;
+    }
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('X-Frame-Options: SAMEORIGIN');
+    if (
+        !ini_get('zlib.output_compression')
+        && extension_loaded('zlib')
+        && isset($_SERVER['HTTP_ACCEPT_ENCODING'])
+        && str_contains((string) $_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip')
+        && ob_get_level() === 0
+    ) {
+        ob_start('ob_gzhandler');
+    }
 }
 
 function buildCoreEntityGraph(array $officeInfo, string $baseUrl): array
 {
     return [
         [
-            '@type'       => ['GovernmentOrganization', 'LocalBusiness'],
-            '@id'         => $baseUrl . '/#organization',
-            'name'        => $officeInfo['name'],
-            'alternateName' => ['PDAM Tirta Sukapura', 'Perumdam Tirta Sukapura', 'PDAM Kabupaten Tasikmalaya'],
-            'url'         => $baseUrl . '/',
-            'logo'        => [
-                '@type' => 'ImageObject',
-                'url'   => $baseUrl . '/assets/images/logo-perumda.png',
+            '@type'        => ['GovernmentOrganization', 'LocalBusiness'],
+            '@id'          => $baseUrl . '/#organization',
+            'name'         => $officeInfo['name'],
+            'legalName'    => 'Perusahaan Umum Daerah Air Minum Tirta Sukapura Kabupaten Tasikmalaya',
+            'alternateName' => [
+                'PDAM Tirta Sukapura',
+                'Perumdam Tirta Sukapura',
+                'PDAM Kabupaten Tasikmalaya',
+                'PDAM Kota Tasikmalaya',
             ],
-            'image'       => $baseUrl . '/assets/images/hero-water.jpg',
-            'description' => 'Perusahaan Umum Daerah Air Minum Tirta Sukapura adalah BUMD resmi Pemerintah Kabupaten Tasikmalaya penyedia layanan air minum bersih sejak 1925 dengan kapasitas terpasang 513 L/detik.',
+            'url'          => $baseUrl . '/',
+            'logo'         => [
+                '@type'  => 'ImageObject',
+                'url'    => $baseUrl . '/assets/images/web/logo-perumda.png',
+                'width'  => 640,
+                'height' => 96,
+            ],
+            'image'        => $baseUrl . '/assets/images/web/company-hq.webp',
+            'description'  => 'Perusahaan Umum Daerah Air Minum Tirta Sukapura adalah BUMD resmi Pemerintah Kabupaten Tasikmalaya penyedia layanan air minum bersih sejak 1925 dengan kapasitas terpasang 513 L/detik dari 9 sumber air baku melalui 17 cabang pelayanan.',
             'foundingDate' => '1975-06-11',
-            'telephone'   => $officeInfo['phone'],
-            'email'       => $officeInfo['email'],
-            'address'     => [
+            'telephone'    => $officeInfo['phone'],
+            'email'        => $officeInfo['email'],
+            'priceRange'   => 'Tarif Resmi Pemerintah Kab. Tasikmalaya',
+            'address'      => [
                 '@type'           => 'PostalAddress',
                 'streetAddress'   => 'Jl. Jenderal A.H. Nasution Km. 8',
                 'addressLocality' => 'Tasikmalaya',
@@ -48,6 +138,13 @@ function buildCoreEntityGraph(array $officeInfo, string $baseUrl): array
             'areaServed' => [
                 ['@type' => 'AdministrativeArea', 'name' => 'Kabupaten Tasikmalaya'],
                 ['@type' => 'AdministrativeArea', 'name' => 'Kota Tasikmalaya'],
+            ],
+            'knowsAbout' => [
+                'Layanan Air Minum Bersih Tasikmalaya',
+                'Cek Tagihan Rekening Air PDAM Tasikmalaya',
+                'Pendaftaran Sambungan Baru SIMPEL',
+                'Tarif Air Minum 2025 Kabupaten Tasikmalaya',
+                'Pembayaran Tagihan Air Bank BJB, BNI, Mandiri, BTN, BSI, Pos Indonesia, Tokopedia, Shopee, Alfamart, Indomaret',
             ],
             'openingHoursSpecification' => [
                 [
@@ -74,8 +171,9 @@ function buildCoreEntityGraph(array $officeInfo, string $baseUrl): array
             ],
             'sameAs' => [
                 'https://www.perumdaairminumtirtasukapura.com/',
-                'http://app-tirtasukapura.com/',
                 'https://gis.app-tirtasukapura.com/',
+                'https://www.instagram.com/perumdatirtasukapura/',
+                'https://www.facebook.com/perumdatirtasukapura.tasikmalaya/',
             ],
         ],
         [
@@ -89,6 +187,49 @@ function buildCoreEntityGraph(array $officeInfo, string $baseUrl): array
                 '@type'       => 'SearchAction',
                 'target'      => $baseUrl . '/berita.php?q={search_term_string}',
                 'query-input' => 'required name=search_term_string',
+            ],
+        ],
+    ];
+}
+
+function buildWebPageSchema(string $title, string $description, string $canonicalUrl, string $baseUrl): array
+{
+    return [
+        '@type'       => 'WebPage',
+        '@id'         => $canonicalUrl . '#webpage',
+        'url'         => $canonicalUrl,
+        'name'        => $title,
+        'description' => $description,
+        'inLanguage'  => 'id-ID',
+        'isPartOf'    => ['@id' => $baseUrl . '/#website'],
+        'about'       => ['@id' => $baseUrl . '/#organization'],
+        'speakable'   => [
+            '@type'       => 'SpeakableSpecification',
+            'cssSelector' => ['h1', '.ss-hero__lead', '.inner-hero__lead', '.ss-statement__text', '.summary-box'],
+        ],
+    ];
+}
+
+function buildServiceCatalogSchema(array $officeInfo, string $baseUrl): array
+{
+    return [
+        '@type'       => 'Service',
+        '@id'         => $baseUrl . '/#water-service',
+        'serviceType' => 'Penyediaan Air Minum Bersih & Layanan Pelanggan Digital',
+        'provider'    => ['@id' => $baseUrl . '/#organization'],
+        'areaServed'  => [
+            ['@type' => 'City', 'name' => 'Tasikmalaya'],
+            ['@type' => 'AdministrativeArea', 'name' => 'Kabupaten Tasikmalaya'],
+        ],
+        'hasOfferCatalog' => [
+            '@type'           => 'OfferCatalog',
+            'name'            => 'Layanan Pelanggan Perumda Air Minum Tirta Sukapura',
+            'itemListElement' => [
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Cek Tagihan Air Online', 'url' => $officeInfo['bill_url']]],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Daftar Sambungan Baru SIMPEL', 'url' => $officeInfo['simpel_url']]],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Pengaduan Kebocoran & Gangguan 24 Jam', 'url' => $officeInfo['complaint_url']]],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Catat Meter Mandiri', 'url' => $officeInfo['meter_url']]],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Simulasi Tarif Air 2025', 'url' => $baseUrl . '/tarif.php#simulasi']],
             ],
         ],
     ];

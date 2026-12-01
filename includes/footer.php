@@ -3,16 +3,15 @@
   <div class="wrap">
     <div class="ss-footer__row">
       <span>&copy; <?= date('Y') ?> <?= e($officeInfo['name']) ?></span>
-      <span>Jl. Jend. A.H. Nasution, Tasikmalaya &middot; Senin–Jum'at 08.00–16.00 WIB</span>
+      <span>Jl. Jend. A.H. Nasution Km. 8, Tasikmalaya &middot; Senin–Jum'at 08.00–16.00 WIB</span>
       <nav class="ss-footer__links" aria-label="Tautan halaman">
-        <a href="layanan.php">Layanan</a>
-        <a href="air-minum.php">Air Minum</a>
-        <a href="tarif.php">Tarif</a>
-        <a href="profil.php">Profil</a>
         <a href="berita.php">Berita</a>
+        <a href="profil.php">Profil</a>
+        <a href="air-minum.php">Air Minum</a>
+        <a href="layanan.php">Pelanggan</a>
+        <a href="tarif.php">Tarif</a>
         <a href="galeri.php">Galeri</a>
         <a href="kontak.php">Kontak</a>
-        <a href="admin/login.php">Admin</a>
       </nav>
     </div>
 <?php if (!empty($isHomePage)): ?>
@@ -33,6 +32,6 @@
   </div>
 </div>
 
-<script src="assets/js/app.js" defer></script>
+<script src="<?= e($jsSrc ?? 'assets/js/app.js') ?>" defer></script>
 </body>
 </html>

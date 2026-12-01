@@ -1,0 +1,17 @@
+{
+  "name": "Perumda Air Minum Tirta Sukapura",
+  "short_name": "Tirta Sukapura",
+  "description": "Portal resmi layanan air minum bersih Perumda Air Minum Tirta Sukapura Kabupaten & Kota Tasikmalaya.",
+  "start_url": "/index.php",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#1d4c9e",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "assets/images/simpadu/pdam-tasikmalaya.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    }
+  ]
+}

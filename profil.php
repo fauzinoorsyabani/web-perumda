@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/header.php';
       <h1 id="profil-page-h" class="inner-hero__title">Profil Perumda Air Minum Tirta Sukapura</h1>
       <p class="inner-hero__lead">Sejarah layanan sejak 1925, visi misi, jajaran pimpinan, struktur organisasi, pejabat struktural, program kerja, dan filosofi logo.</p>
       <div class="anchor-strip">
-        <?php foreach ($navMenus[1]['children'] as $anchor): ?>
+        <?php foreach ($navMenus[2]['children'] as $anchor): ?>
           <a class="anchor-chip" href="<?= e($anchor['href']) ?>"><?= e($anchor['label']) ?></a>
         <?php endforeach; ?>
       </div>
@@ -80,11 +80,11 @@ require_once __DIR__ . '/includes/header.php';
         <button
           type="button"
           class="doc-trigger"
-          data-lightbox="assets/images/official/visi-misi.jpg"
+          data-lightbox="assets/images/web/official/visi-misi.avif"
           data-caption="Dokumen Resmi Visi dan Misi Perumda Air Minum Tirta Sukapura"
           aria-label="Perbesar dokumen visi dan misi resmi"
         >
-          <img src="assets/images/official/visi-misi.jpg" alt="Visi dan Misi Resmi Perumda Air Minum Tirta Sukapura" loading="lazy" decoding="async" />
+          <?= renderPicture('assets/images/web/official/visi-misi.webp', 'Visi dan Misi Resmi Perumda Air Minum Tirta Sukapura', ['loading' => 'lazy', 'decoding' => 'async']) ?>
         </button>
       </div>
     </div>
@@ -109,29 +109,29 @@ require_once __DIR__ . '/includes/header.php';
       </div>
 
       <div class="grid">
-        <div class="span-6 stack-3">
+        <div id="direktur" class="span-6 stack-3">
           <h3>Profil Direktur</h3>
           <button
             type="button"
             class="doc-trigger"
-            data-lightbox="assets/images/official/direktur.jpg"
+            data-lightbox="assets/images/web/official/direktur.avif"
             data-caption="Direktur Perumda Air Minum Tirta Sukapura: H. Bekti Alamsyah, ST"
             aria-label="Perbesar profil direktur"
           >
-            <img src="assets/images/official/direktur.jpg" alt="Direktur Perumda Air Minum Tirta Sukapura H. Bekti Alamsyah, ST" loading="lazy" decoding="async" />
+            <?= renderPicture('assets/images/web/official/direktur.webp', 'Direktur Perumda Air Minum Tirta Sukapura H. Bekti Alamsyah, ST', ['loading' => 'lazy', 'decoding' => 'async']) ?>
           </button>
         </div>
 
-        <div class="span-6 start-7 stack-3">
+        <div id="dewan-pengawas" class="span-6 start-7 stack-3">
           <h3>Profil Dewan Pengawas</h3>
           <button
             type="button"
             class="doc-trigger"
-            data-lightbox="assets/images/official/dewan-pengawas.jpg"
+            data-lightbox="assets/images/web/official/dewan-pengawas.avif"
             data-caption="Dewan Pengawas Perumda Air Minum Tirta Sukapura: Dr. H. Rubi Azhara, S.STP., M.Si"
             aria-label="Perbesar profil dewan pengawas"
           >
-            <img src="assets/images/official/dewan-pengawas.jpg" alt="Dewan Pengawas Perumda Air Minum Tirta Sukapura Dr. H. Rubi Azhara, S.STP., M.Si" loading="lazy" decoding="async" />
+            <?= renderPicture('assets/images/web/official/dewan-pengawas.webp', 'Dewan Pengawas Perumda Air Minum Tirta Sukapura Dr. H. Rubi Azhara, S.STP., M.Si', ['loading' => 'lazy', 'decoding' => 'async']) ?>
           </button>
         </div>
       </div>
@@ -149,11 +149,11 @@ require_once __DIR__ . '/includes/header.php';
       <button
         type="button"
         class="doc-trigger"
-        data-lightbox="assets/images/official/struktur-organisasi.jpg"
+        data-lightbox="assets/images/web/official/struktur-organisasi.avif"
         data-caption="Bagan Struktur Organisasi Perumda Air Minum Tirta Sukapura"
         aria-label="Perbesar bagan struktur organisasi"
       >
-        <img src="assets/images/official/struktur-organisasi.jpg" alt="Bagan Struktur Organisasi Perumda Air Minum Tirta Sukapura" loading="lazy" decoding="async" />
+        <?= renderPicture('assets/images/web/official/struktur-organisasi.webp', 'Bagan Struktur Organisasi Perumda Air Minum Tirta Sukapura', ['loading' => 'lazy', 'decoding' => 'async']) ?>
       </button>
     </div>
   </section>
@@ -227,7 +227,7 @@ require_once __DIR__ . '/includes/header.php';
   <section id="filosofi-logo" class="section section--flow" aria-labelledby="logo-h">
     <div class="wrap grid grid--top">
       <div class="span-4 stack-5">
-        <img src="assets/images/logo-perumda.png" alt="Logo Perumda Air Minum Tirta Sukapura" width="260" height="44" style="height:44px;width:auto;" />
+        <?= renderPicture('assets/images/web/logo-perumda.png', 'Logo Perumda Air Minum Tirta Sukapura', ['width' => 260, 'height' => 44, 'style' => 'height:44px;width:auto;', 'loading' => 'lazy', 'decoding' => 'async']) ?>
         <div class="section-head">
           <h2 id="logo-h">Filosofi logo</h2>
           <p>Makna enam unsur utama pada lambang resmi Perumda Air Minum Tirta Sukapura.</p>

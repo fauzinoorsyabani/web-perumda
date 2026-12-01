@@ -7,11 +7,14 @@ Disallow: /database/
 Disallow: /docs/
 Disallow: /includes/
 
-# Explicit support for AI Answer & Generative Engines (AEO / GEO)
+# Explicit support for AI Search, Answer Engines & Generative Crawlers (AEO / GEO)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
@@ -20,8 +23,18 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
 Sitemap: /sitemap.xml.php
-# AI Knowledge Summary: /llms.txt
+# AI Knowledge Summary (GEO): /llms.txt
+# Complete AI Fact Sheet: /llms-full.txt

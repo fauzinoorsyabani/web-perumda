@@ -1,4 +1,11 @@
-# Blokir akses langsung ke helper internal admin (_auth.php, _upload.php)
-<FilesMatch "^_">
+# Blokir akses langsung ke helper internal admin (_auth.php, _upload.php) dan file cadangan
+Options -Indexes
+<FilesMatch "(^_|\.(bak|sql|sqlite|log|env)$)">
   Require all denied
 </FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set X-Frame-Options "DENY"
+  Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+</IfModule>

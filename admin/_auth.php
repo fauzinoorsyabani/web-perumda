@@ -2,24 +2,210 @@
 declare(strict_types=1);
 
 /**
- * Bootstrap Sesi, Autentikasi Admin, CSRF, Flash Message, & Layout Helper
+ * Bootstrap Sesi, Hardening Keamanan Admin, IP/Zero-Trust Gate, Persistent Rate Limiter, & CSRF
  */
 
-if (session_status() === PHP_SESSION_NONE) {
-    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path'     => '/',
-        'secure'   => $isHttps,
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    session_start();
+if (!headers_sent()) {
+    header('X-Frame-Options: DENY');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: no-referrer');
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('X-Robots-Tag: noindex, nofollow, noarchive');
 }
 
 define('PERUMDA_SKIP_DB_LOAD', true);
 require_once __DIR__ . '/../config/data.php';
 require_once __DIR__ . '/../config/database.php';
+
+loadDotEnv();
+
+if (session_status() === PHP_SESSION_NONE) {
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Strict',
+    ]);
+    session_start();
+}
+
+function adminClientIp(): string
+{
+    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+    if (getenv('TRUST_PROXY_HEADERS') === '1' && !empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
+        $cfIp = trim((string) $_SERVER['HTTP_CF_CONNECTING_IP']);
+        if (filter_var($cfIp, FILTER_VALIDATE_IP)) {
+            return $cfIp;
+        }
+    }
+    return $remote;
+}
+
+function ipInAllowList(string $ip, array $rules): bool
+{
+    foreach ($rules as $rule) {
+        $rule = trim($rule);
+        if ($rule === '') {
+            continue;
+        }
+        if ($ip === $rule) {
+            return true;
+        }
+        if (str_contains($rule, '/') && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            [$subnet, $bits] = explode('/', $rule, 2);
+            $bits = (int) $bits;
+            if ($bits >= 0 && $bits <= 32 && filter_var($subnet, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+                $mask = $bits === 0 ? 0 : (-1 << (32 - $bits));
+                if ((ip2long($ip) & $mask) === (ip2long($subnet) & $mask)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+function enforceAdminAccessGate(): void
+{
+    $allowEnv = trim((string) (getenv('ADMIN_ALLOW_IPS') ?: ''));
+    if ($allowEnv !== '') {
+        $allowed = explode(',', $allowEnv);
+        if (!ipInAllowList(adminClientIp(), $allowed)) {
+            http_response_code(403);
+            exit('403 Forbidden: Akses panel internal hanya diizinkan dari jaringan kantor / VPN resmi.');
+        }
+    }
+
+    if (getenv('CF_ACCESS_REQUIRED') === '1') {
+        $jwt   = (string) ($_SERVER['HTTP_CF_ACCESS_JWT_ASSERTION'] ?? '');
+        $email = (string) ($_SERVER['HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL'] ?? '');
+        if ($jwt === '' || $email === '') {
+            http_response_code(403);
+            exit('403 Forbidden: Verifikasi Cloudflare Zero Trust Access diperlukan.');
+        }
+    }
+}
+
+function ensureLoginAttemptsTable(PDO $pdo): void
+{
+    $driver = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+    if ($driver === 'sqlite') {
+        $pdo->exec('
+            CREATE TABLE IF NOT EXISTS login_attempts (
+                attempt_key TEXT PRIMARY KEY,
+                failed_count INTEGER NOT NULL DEFAULT 0,
+                first_attempt INTEGER NOT NULL,
+                locked_until INTEGER NOT NULL DEFAULT 0
+            )
+        ');
+    } else {
+        $pdo->exec('
+            CREATE TABLE IF NOT EXISTS `login_attempts` (
+                `attempt_key` VARCHAR(64) NOT NULL,
+                `failed_count` INT UNSIGNED NOT NULL DEFAULT 0,
+                `first_attempt` INT UNSIGNED NOT NULL,
+                `locked_until` INT UNSIGNED NOT NULL DEFAULT 0,
+                PRIMARY KEY (`attempt_key`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ');
+    }
+}
+
+function loginAttemptKey(string $scope, string $value): string
+{
+    return hash('sha256', $scope . ':' . strtolower(trim($value)));
+}
+
+function checkLoginRateLimit(?PDO $pdo, string $ip, string $email): int
+{
+    if (!$pdo) {
+        return 0;
+    }
+    try {
+        ensureLoginAttemptsTable($pdo);
+        $now = time();
+        $keys = [loginAttemptKey('ip', $ip)];
+        if ($email !== '') {
+            $keys[] = loginAttemptKey('email', $email);
+        }
+        $maxWait = 0;
+        $stmt = $pdo->prepare('SELECT locked_until FROM login_attempts WHERE attempt_key = :k LIMIT 1');
+        foreach ($keys as $k) {
+            $stmt->execute([':k' => $k]);
+            $lockedUntil = (int) $stmt->fetchColumn();
+            if ($lockedUntil > $now) {
+                $maxWait = max($maxWait, $lockedUntil - $now);
+            }
+        }
+        return $maxWait;
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+function recordFailedLoginAttempt(?PDO $pdo, string $ip, string $email): int
+{
+    if (!$pdo) {
+        return 0;
+    }
+    try {
+        ensureLoginAttemptsTable($pdo);
+        $now = time();
+        $windowSec = 900; // 15 menit
+        $lockSec   = 900; // kunci 15 menit setelah 5 gagal
+        $maxTries  = 5;
+        $lockedSeconds = 0;
+
+        $keys = [loginAttemptKey('ip', $ip)];
+        if ($email !== '') {
+            $keys[] = loginAttemptKey('email', $email);
+        }
+
+        $sel = $pdo->prepare('SELECT failed_count, first_attempt, locked_until FROM login_attempts WHERE attempt_key = :k LIMIT 1');
+        $upd = $pdo->prepare('UPDATE login_attempts SET failed_count = :c, first_attempt = :f, locked_until = :l WHERE attempt_key = :k');
+        $ins = $pdo->prepare('INSERT INTO login_attempts (attempt_key, failed_count, first_attempt, locked_until) VALUES (:k, :c, :f, :l)');
+
+        foreach ($keys as $k) {
+            $sel->execute([':k' => $k]);
+            $row = $sel->fetch();
+            if (!$row) {
+                $ins->execute([':k' => $k, ':c' => 1, ':f' => $now, ':l' => 0]);
+                continue;
+            }
+            $first = (int) $row['first_attempt'];
+            $count = ($now - $first > $windowSec) ? 1 : ((int) $row['failed_count'] + 1);
+            $firstNext = ($count === 1) ? $now : $first;
+            $lockedUntil = ($count >= $maxTries) ? ($now + $lockSec) : 0;
+            if ($lockedUntil > $now) {
+                $lockedSeconds = max($lockedSeconds, $lockSec);
+            }
+            $upd->execute([':k' => $k, ':c' => $count, ':f' => $firstNext, ':l' => $lockedUntil]);
+        }
+        return $lockedSeconds;
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+function clearLoginAttempts(?PDO $pdo, string $ip, string $email): void
+{
+    if (!$pdo) {
+        return;
+    }
+    try {
+        ensureLoginAttemptsTable($pdo);
+        $del = $pdo->prepare('DELETE FROM login_attempts WHERE attempt_key = :k');
+        $del->execute([':k' => loginAttemptKey('ip', $ip)]);
+        if ($email !== '') {
+            $del->execute([':k' => loginAttemptKey('email', $email)]);
+        }
+    } catch (Throwable $e) {
+    }
+}
 
 function csrfToken(): string
 {
@@ -52,13 +238,26 @@ function getFlash(): ?array
 
 function currentAdmin(): ?array
 {
-    return isset($_SESSION['admin_user']) && is_array($_SESSION['admin_user'])
-        ? $_SESSION['admin_user']
-        : null;
+    if (!isset($_SESSION['admin_user']) || !is_array($_SESSION['admin_user'])) {
+        return null;
+    }
+    $now = time();
+    $lastActive = (int) ($_SESSION['admin_last_active'] ?? 0);
+    $uaHash = hash('sha256', (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''));
+
+    // Idle timeout 30 menit + pengikatan User-Agent sesi
+    if (($lastActive > 0 && ($now - $lastActive) > 1800) || (($_SESSION['admin_ua_hash'] ?? '') !== $uaHash)) {
+        unset($_SESSION['admin_user'], $_SESSION['admin_csrf'], $_SESSION['admin_last_active'], $_SESSION['admin_ua_hash']);
+        return null;
+    }
+
+    $_SESSION['admin_last_active'] = $now;
+    return $_SESSION['admin_user'];
 }
 
 function requireAdmin(): array
 {
+    enforceAdminAccessGate();
     $admin = currentAdmin();
     if (!$admin) {
         header('Location: login.php');
@@ -108,7 +307,7 @@ function renderAdminHeader(string $title, string $activeNav, array $admin): void
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <div class="flex items-center gap-6">
       <a href="index.php" class="flex items-center gap-2.5 shrink-0">
-        <img src="../assets/images/logo-perumda.png" alt="Logo" class="h-8 w-auto bg-white rounded-sm p-0.5" onerror="this.style.display='none'" />
+        <img src="../assets/images/web/logo-perumda.png" alt="Logo" class="h-8 w-auto bg-white rounded-sm p-0.5" onerror="this.style.display='none'" />
         <div class="leading-tight">
           <div class="font-display font-bold text-sm">Panel Admin</div>
           <div class="text-[11px] text-slate-300">Tirta Sukapura</div>
@@ -172,7 +371,7 @@ function renderAdminFooter(): void
 <footer class="border-t border-[#DCE1E5] bg-white py-4 text-xs text-[#52606D]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
     <span>Panel Admin CMS — Perumda Air Minum Tirta Sukapura</span>
-    <span>PHP <?= e(PHP_VERSION) ?> • MySQL PDO</span>
+    <span>PHP <?= e(PHP_VERSION) ?> &middot; Protected Internal Portal</span>
   </div>
 </footer>
 <script>

@@ -129,12 +129,17 @@ function initSqliteDb(string $sqlitePath): ?PDO
                 );
             ");
 
-            // Seed initial superadmin
+            // Seed initial superadmin (ambil dari .env agar tidak menyimpan password default statis di repo Git)
+            $initEmail = trim((string) (getenv('ADMIN_INIT_EMAIL') ?: 'admin.humas@tirtasukapura.local'));
+            $initPass  = trim((string) (getenv('ADMIN_INIT_PASSWORD') ?: ''));
+            if ($initPass === '') {
+                $initPass = bin2hex(random_bytes(16));
+            }
             $stmt = $pdo->prepare("INSERT OR IGNORE INTO users (name, email, password_hash, role, is_active) VALUES (?, ?, ?, ?, 1)");
             $stmt->execute([
                 'Admin Humas Tirta Sukapura',
-                'admin.humas.tirta.sukapura@tirtasukapura.local',
-                password_hash('GantiPasswordKantor2026!', PASSWORD_BCRYPT),
+                $initEmail,
+                password_hash($initPass, PASSWORD_BCRYPT),
                 'superadmin'
             ]);
 
@@ -216,10 +221,13 @@ function getDb(): ?PDO
 
     loadDotEnv();
 
-    $driver = strtolower(getenv('DB_DRIVER') ?: 'mysql');
+    $isVercel   = getenv('VERCEL') === '1' || !empty($_SERVER['VERCEL']);
+    $rawDriver  = getenv('DB_DRIVER');
+    $rawHost    = getenv('DB_HOST');
+    $driver     = strtolower($rawDriver ?: (($isVercel && ($rawHost === false || $rawHost === '')) ? 'sqlite' : 'mysql'));
 
     if ($driver !== 'sqlite') {
-        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $host = $rawHost ?: '127.0.0.1';
         $port = getenv('DB_PORT') ?: '3306';
         $name = getenv('DB_NAME') ?: 'perumda_tirtasukapura';
         $user = getenv('DB_USER') ?: 'root';
@@ -241,8 +249,10 @@ function getDb(): ?PDO
         }
     }
 
-    // SQLite Fallback
-    $sqliteFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'database.sqlite';
+    // SQLite Fallback (gunakan /tmp di environment serverless read-only seperti Vercel)
+    $sqliteFile = $isVercel
+        ? rtrim(sys_get_temp_dir(), '/\\') . DIRECTORY_SEPARATOR . 'perumda_database.sqlite'
+        : dirname(__DIR__) . DIRECTORY_SEPARATOR . 'database' . DIRECTORY_SEPARATOR . 'database.sqlite';
     $pdo = initSqliteDb($sqliteFile);
 
     return $pdo;
