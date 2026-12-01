@@ -9,3 +9,6 @@ assets/uploads/news/*
 Thumbs.db
 database/*.sqlite
 public/
+
+.vercel
+.env*

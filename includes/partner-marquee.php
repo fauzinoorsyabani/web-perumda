@@ -34,7 +34,7 @@ $officialPartners = [
         <span class="ss-marquee-label">Partner</span>
         <h2 id="partner-h" style="font-size: clamp(26px, 2.8vw, 38px); font-weight: 700; letter-spacing: -0.025em; margin-top: 6px; color: var(--brand-navy);">Mitra Pembayaran &amp; Media Resmi</h2>
       </div>
-      <a class="link" href="tarif.php#mitra">Lihat semua mitra bayar</a>
+      <a class="link" href="<?= e(appUrl('tarif/mitra-pembayaran')) ?>">Lihat semua mitra bayar</a>
     </div>
   </div>
 

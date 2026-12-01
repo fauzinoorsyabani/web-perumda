@@ -16,6 +16,126 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1b. Main Page Hero Company Visual Carousel (Auto-Advance + Cursor Drag/Scrub, No Arrows)
+  const heroCarousel = document.getElementById('ss-hero-carousel');
+  if (heroCarousel) {
+    const frame = heroCarousel.querySelector('[data-hero-drag]');
+    const track = heroCarousel.querySelector('[data-hero-track]');
+    const bars = Array.from(heroCarousel.querySelectorAll('[data-hero-dot]'));
+    const pillEl = document.getElementById('ss-hero-pill');
+    const slideCount = bars.length;
+
+    if (frame && track && slideCount > 1) {
+      let currentSlide = 0;
+      let timerId = null;
+      let isPaused = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragDeltaX = 0;
+      let lastWheelAt = 0;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const setHeroSlide = (idx) => {
+        currentSlide = (idx + slideCount) % slideCount;
+        track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+        bars.forEach((b, i) => {
+          const active = i === currentSlide;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        const label = bars[currentSlide]?.getAttribute('aria-label') || '';
+        if (pillEl && label) {
+          pillEl.textContent = label.replace(/^Foto \d+:\s*/, '');
+        }
+      };
+
+      const startAuto = () => {
+        if (reducedMotion || timerId !== null) return;
+        timerId = window.setInterval(() => {
+          if (!isPaused && !isDragging && !document.hidden) {
+            setHeroSlide(currentSlide + 1);
+          }
+        }, 4500);
+      };
+
+      const resetAuto = () => {
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+        startAuto();
+      };
+
+      heroCarousel.addEventListener('mouseenter', () => { isPaused = true; });
+      heroCarousel.addEventListener('mouseleave', () => { isPaused = false; });
+      heroCarousel.addEventListener('focusin', () => { isPaused = true; });
+      heroCarousel.addEventListener('focusout', () => { isPaused = false; });
+
+      bars.forEach((bar) => {
+        const idx = Number(bar.dataset.heroDot || 0);
+        bar.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setHeroSlide(idx);
+          resetAuto();
+        });
+        bar.addEventListener('mouseenter', () => {
+          setHeroSlide(idx);
+          resetAuto();
+        });
+      });
+
+      frame.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.ss-hero-bars')) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDeltaX = 0;
+        frame.classList.add('is-dragging');
+        frame.setPointerCapture?.(e.pointerId);
+      });
+
+      frame.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        dragDeltaX = e.clientX - dragStartX;
+        track.style.transform = `translate3d(calc(-${currentSlide * 100}% + ${dragDeltaX}px), 0, 0)`;
+      });
+
+      const endDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        frame.classList.remove('is-dragging');
+        const rect = frame.getBoundingClientRect();
+        if (Math.abs(dragDeltaX) > 36) {
+          setHeroSlide(dragDeltaX < 0 ? currentSlide + 1 : currentSlide - 1);
+        } else if (Math.abs(dragDeltaX) <= 6 && rect.width > 0 && !e.target.closest('.ss-hero-bars')) {
+          const relX = (e.clientX - rect.left) / rect.width;
+          setHeroSlide(relX < 0.35 ? currentSlide - 1 : currentSlide + 1);
+        } else {
+          setHeroSlide(currentSlide);
+        }
+        dragDeltaX = 0;
+        resetAuto();
+      };
+
+      frame.addEventListener('pointerup', endDrag);
+      frame.addEventListener('pointercancel', endDrag);
+
+      frame.addEventListener('wheel', (e) => {
+        const now = Date.now();
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+          e.preventDefault();
+          if (now - lastWheelAt > 420) {
+            lastWheelAt = now;
+            setHeroSlide(e.deltaX > 0 ? currentSlide + 1 : currentSlide - 1);
+            resetAuto();
+          }
+        }
+      }, { passive: false });
+
+      startAuto();
+    }
+  }
+
   // 2. Hero Studio Showcase Dock Tabs (Layanan / Sumber Air / Mandiri)
   const stageTabs = document.querySelectorAll('[data-stage-tab]');
   const stagePanels = document.querySelectorAll('[data-stage-panel]');
@@ -122,6 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lbModal) return;
     lbModal.hidden = true;
     document.body.style.overflow = '';
+    if (lbImg) {
+      lbImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    }
   };
 
   document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
@@ -326,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (submitBtn) submitBtn.disabled = true;
 
       try {
-        const res = await fetch('api/contact-submit.php', {
+        const res = await fetch('/api/contact-submit.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

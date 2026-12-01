@@ -5,7 +5,13 @@ require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
 
 $slug = trim((string) ($_GET['slug'] ?? ''));
-$article = findNewsBySlug($slug, $newsItems) ?? $newsItems[0];
+$article = repoFetchNewsBySlug($slug, $newsItems);
+if ($article === null) {
+    $newsItems = repoFetchNews($newsItems, 4);
+    $article = $newsItems[0];
+} else {
+    $newsItems = repoFetchNews($newsItems, 4);
+}
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'berita';

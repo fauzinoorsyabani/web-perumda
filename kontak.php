@@ -11,6 +11,7 @@ $csrfToken = (string) $_SESSION['csrf_token'];
 
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
+$branches = repoFetchBranches($branches);
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'kontak';

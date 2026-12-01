@@ -4,7 +4,9 @@ declare(strict_types=1);
 header('Content-Type: application/xml; charset=UTF-8');
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
+require_once __DIR__ . '/config/pages_registry.php';
 
+$newsItems = repoFetchNews($newsItems);
 $base = getSiteBaseUrl();
 $today = date('Y-m-d');
 
@@ -18,6 +20,15 @@ $staticPages = [
     ['loc' => '/galeri.php',    'priority' => '0.8', 'changefreq' => 'monthly', 'img' => '/assets/images/web/official/galeri-pipa-hdd.webp'],
     ['loc' => '/kontak.php',    'priority' => '0.8', 'changefreq' => 'monthly', 'img' => '/assets/images/web/banner-reservoir.webp'],
 ];
+
+foreach ($subPagesRegistry as $routeKey => $sub) {
+    $staticPages[] = [
+        'loc'        => '/' . $routeKey,
+        'priority'   => '0.8',
+        'changefreq' => 'monthly',
+        'img'        => '/' . ltrim($sub['hero_image'], '/'),
+    ];
+}
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>

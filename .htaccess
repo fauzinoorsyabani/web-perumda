@@ -11,6 +11,10 @@ DirectoryIndex index.php
   # Blokir akses HTTP langsung ke folder internal
   RewriteRule ^(config|includes|database|docs|scripts|backups)/ - [F,L]
 
+  # Clean URL untuk 22 halaman dedikasi
+  RewriteRule ^(profil|air-minum|pelanggan|tarif)/([a-zA-Z0-9-]+)/?$ halaman.php?grup=$1&slug=$2 [L,QSA]
+  RewriteRule ^pelanggan/?$ layanan.php [L,QSA]
+
   # Clean URL opsional (contoh: /layanan -> layanan.php)
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}\.php -f

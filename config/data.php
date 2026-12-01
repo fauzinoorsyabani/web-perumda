@@ -47,7 +47,7 @@ $tickerItems = [
     [
         'tag'  => 'Sambungan Baru',
         'text' => 'Pendaftaran pelanggan baru dibuka setiap hari lewat portal SIMPEL.',
-        'href' => 'layanan.php#prosedur',
+        'href' => 'pelanggan/prosedur-sambungan-baru',
     ],
     [
         'tag'  => 'Pembayaran',
@@ -509,9 +509,9 @@ function findNewsBySlug(string $slug, array $items): ?array
     return null;
 }
 
-// Muat data live dari MySQL (PDO Prepared Statements) dengan fallback aman ke array statis
-if (!defined('PERUMDA_SKIP_DB_LOAD')) {
-    require_once __DIR__ . '/repository.php';
+// Repository DB hanya dimuat secara selektif per halaman (hindari query massal di setiap request)
+require_once __DIR__ . '/repository.php';
+if (defined('PERUMDA_AUTO_LOAD_DB') && !defined('PERUMDA_SKIP_DB_LOAD')) {
     $newsItems     = repoFetchNews($newsItems);
     $branches      = repoFetchBranches($branches);
     $waterSources  = repoFetchWaterSources($waterSources);

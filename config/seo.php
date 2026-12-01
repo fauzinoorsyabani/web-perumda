@@ -5,6 +5,41 @@ declare(strict_types=1);
  * SEO, AEO (Answer Engine Optimization), & GEO (Generative Engine Optimization) Helper
  */
 
+function getAppBasePath(): string
+{
+    $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/'));
+    $scriptDir = dirname($script);
+    if ($scriptDir === '/' || $scriptDir === '.' || $scriptDir === '\\') {
+        return '';
+    }
+    foreach (['/admin', '/api', '/profil', '/air-minum', '/pelanggan', '/tarif'] as $section) {
+        if ($scriptDir === $section) {
+            return '';
+        }
+        $pos = strpos($scriptDir, $section . '/');
+        if ($pos !== false) {
+            return rtrim(substr($scriptDir, 0, $pos), '/');
+        }
+    }
+    return rtrim($scriptDir, '/');
+}
+
+function appUrl(string $path = ''): string
+{
+    if (
+        $path === ''
+        || str_starts_with($path, 'http://')
+        || str_starts_with($path, 'https://')
+        || str_starts_with($path, '#')
+        || str_starts_with($path, 'mailto:')
+        || str_starts_with($path, 'tel:')
+    ) {
+        return $path === '' ? (getAppBasePath() . '/') : $path;
+    }
+
+    return getAppBasePath() . '/' . ltrim($path, '/');
+}
+
 function getSiteBaseUrl(): string
 {
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -13,20 +48,15 @@ function getSiteBaseUrl(): string
         || getenv('VERCEL') === '1';
     $scheme = $isHttps ? 'https' : 'http';
     $host   = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'www.perumdaairminumtirtasukapura.com';
-    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
-    // Normalize /admin basePath back to site root when called inside admin pages
-    if ($scriptDir === '/admin' || str_starts_with($scriptDir, '/admin/')) {
-        $scriptDir = '';
-    }
-    $basePath = rtrim($scriptDir, '/');
-    return $scheme . '://' . $host . ($basePath === '' ? '' : $basePath);
+    return $scheme . '://' . $host . getAppBasePath();
 }
 
 function assetVersion(string $relativePath): string
 {
-    $full = __DIR__ . '/../' . ltrim($relativePath, '/');
+    $clean = ltrim($relativePath, '/');
+    $full = __DIR__ . '/../' . $clean;
     $ver = is_file($full) ? (string) @filemtime($full) : '1';
-    return $relativePath . '?v=' . $ver;
+    return appUrl($clean) . '?v=' . $ver;
 }
 
 /**
@@ -41,9 +71,10 @@ function renderPicture(string $src, string $alt, array $attrs = []): string
     $avif = $stem . '.avif';
     $webp = $stem . '.webp';
 
-    $hasAvif = !str_starts_with($src, 'http') && is_file($root . $avif);
-    $hasWebp = !str_starts_with($src, 'http') && is_file($root . $webp);
-    $imgSrc  = $hasWebp ? $webp : $src;
+    $isExternal = str_starts_with($src, 'http://') || str_starts_with($src, 'https://');
+    $hasAvif = !$isExternal && is_file($root . $avif);
+    $hasWebp = !$isExternal && is_file($root . $webp);
+    $imgSrc  = $isExternal ? $src : appUrl($hasWebp ? $webp : $clean);
 
     $attrStr = '';
     foreach ($attrs as $k => $v) {
@@ -68,10 +99,10 @@ function renderPicture(string $src, string $alt, array $attrs = []): string
 
     $sources = '';
     if ($hasAvif) {
-        $sources .= '<source srcset="' . htmlspecialchars($avif, ENT_QUOTES, 'UTF-8') . '" type="image/avif" />';
+        $sources .= '<source srcset="' . htmlspecialchars(appUrl($avif), ENT_QUOTES, 'UTF-8') . '" type="image/avif" />';
     }
-    if ($hasWebp && $imgSrc !== $webp) {
-        $sources .= '<source srcset="' . htmlspecialchars($webp, ENT_QUOTES, 'UTF-8') . '" type="image/webp" />';
+    if ($hasWebp && $imgSrc !== appUrl($webp)) {
+        $sources .= '<source srcset="' . htmlspecialchars(appUrl($webp), ENT_QUOTES, 'UTF-8') . '" type="image/webp" />';
     }
     return "<picture>{$sources}{$imgTag}</picture>";
 }
@@ -229,7 +260,7 @@ function buildServiceCatalogSchema(array $officeInfo, string $baseUrl): array
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Daftar Sambungan Baru SIMPEL', 'url' => $officeInfo['simpel_url']]],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Pengaduan Kebocoran & Gangguan 24 Jam', 'url' => $officeInfo['complaint_url']]],
                 ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Catat Meter Mandiri', 'url' => $officeInfo['meter_url']]],
-                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Simulasi Tarif Air 2025', 'url' => $baseUrl . '/tarif.php#simulasi']],
+                ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Simulasi Tarif Air 2025', 'url' => $baseUrl . '/tarif/tarif-air#simulasi']],
             ],
         ],
     ];

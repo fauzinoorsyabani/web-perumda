@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
+$newsItems = repoFetchNews($newsItems, 3);
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'beranda';
@@ -18,6 +19,39 @@ require_once __DIR__ . '/includes/header.php';
 
 $homeNews = array_slice($newsItems, 0, 3);
 
+$heroCompanySlides = [
+    [
+        'pill'    => 'Kantor Pusat · Tasikmalaya',
+        'src'     => 'assets/images/web/company-hq.jpg',
+        'alt'     => 'Ilustrasi gedung Kantor Pusat Perumda Air Minum Tirta Sukapura berlatar pegunungan Tasikmalaya',
+        'eager'   => true,
+    ],
+    [
+        'pill'    => 'Menara Reservoir · 17 Cabang',
+        'src'     => 'assets/images/web/banner-reservoir.jpg',
+        'alt'     => 'Menara reservoir distribusi resmi Perumda Air Minum Tirta Sukapura',
+        'eager'   => false,
+    ],
+    [
+        'pill'    => '7 Mata Air Pegunungan · 473 L/dtk',
+        'src'     => 'assets/images/web/spring-source.jpg',
+        'alt'     => 'Aliran mata air pegunungan jernih di Kabupaten Tasikmalaya',
+        'eager'   => false,
+    ],
+    [
+        'pill'    => 'Instalasi Pengolahan Air · 40 L/dtk',
+        'src'     => 'assets/images/web/hero-water.jpg',
+        'alt'     => 'Instalasi Pengolahan Air (IPA) Sungai Ciwulan dan Cilangla',
+        'eager'   => false,
+    ],
+    [
+        'pill'    => 'Tim Teknis Lapangan · 24 Jam',
+        'src'     => 'assets/images/web/official/tim-lapangan.webp',
+        'alt'     => 'Tim teknis lapangan Perumda Tirta Sukapura saat penanganan jalur pipa distribusi',
+        'eager'   => false,
+    ],
+];
+
 $publicDigitalApps = [
     ['name' => 'Cek Tagihan Air',     'desc' => 'Info rekening bulanan',   'icon' => 'assets/images/services/cek-tagihan.webp',      'url' => $officeInfo['bill_url']],
     ['name' => 'Daftar Baru SIMPEL',  'desc' => 'Pasang sambungan baru',   'icon' => 'assets/images/simpadu/simpel.webp',            'url' => $officeInfo['simpel_url']],
@@ -26,14 +60,14 @@ $publicDigitalApps = [
     ['name' => 'Catat Meter Mandiri', 'desc' => 'Kirim foto angka meter',  'icon' => 'assets/images/services/catat-meter.webp',      'url' => $officeInfo['meter_url']],
     ['name' => 'Statistik Pemakaian', 'desc' => 'Grafik kubikasi air m³',  'icon' => 'assets/images/services/statistik.webp',        'url' => $officeInfo['stats_url']],
     ['name' => 'GIS Jaringan Pipa',   'desc' => 'Peta cakupan distribusi', 'icon' => 'assets/images/simpadu/gis.webp',               'url' => $officeInfo['gis_url']],
-    ['name' => 'Tarif Air 2025',      'desc' => 'Simulasi tagihan m³',     'icon' => 'assets/images/simpadu/billing.webp',           'url' => 'tarif.php#simulasi'],
+    ['name' => 'Tarif Air 2025',      'desc' => 'Simulasi tagihan m³',     'icon' => 'assets/images/simpadu/billing.webp',           'url' => 'tarif/tarif-air#simulasi'],
     ['name' => '5 Prosedur Resmi',    'desc' => 'Balik nama & bukaan',     'icon' => 'assets/images/simpadu/website-pdam.webp',      'url' => 'layanan.php#prosedur'],
     ['name' => 'Cari 17 Cabang',      'desc' => 'Lokasi loket terdekat',   'icon' => 'assets/images/simpadu/android-app.webp',       'url' => 'kontak.php#cabang'],
 ];
 ?>
 
 <main id="top">
-  <!-- 1. HERO SPLIT + CREATIVE COMPANY IMAGE SHOWCASE -->
+  <!-- 1. HERO SPLIT + AUTO & CURSOR-CONTROLLED COMPANY CAROUSEL (NO ARROW BUTTONS) -->
   <section class="ss-hero ss-ambient" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="ss-hero__split">
@@ -48,18 +82,42 @@ $publicDigitalApps = [
           <p class="ss-hero__note">Call Center 24 jam: <?= e($officeInfo['phone']) ?> &middot; Loket Senin–Jum'at 08.00–16.00 WIB</p>
         </div>
 
-        <!-- Creative Company Visual Showcase (Layered Glow + Backplate + Shadow + Glass Badge) -->
-        <div class="ss-company-visual">
+        <!-- Auto-Rotating & Cursor-Draggable Showcase Carousel (Zero Arrow Buttons) -->
+        <div class="ss-company-visual" id="ss-hero-carousel" aria-roledescription="carousel" aria-label="Galeri visual operasional Perumda Air Minum Tirta Sukapura">
           <div class="ss-company-visual__glow" aria-hidden="true"></div>
           <div class="ss-company-visual__backplate" aria-hidden="true"></div>
-          <figure class="ss-company-visual__frame">
-            <picture>
-              <source srcset="assets/images/web/company-hq-640.avif 640w, assets/images/web/company-hq.avif 1280w" sizes="(max-width: 960px) 100vw, 560px" type="image/avif" />
-              <source srcset="assets/images/web/company-hq-640.webp 640w, assets/images/web/company-hq.webp 1280w" sizes="(max-width: 960px) 100vw, 560px" type="image/webp" />
-              <img src="assets/images/web/company-hq.jpg" width="1280" height="698" alt="Ilustrasi gedung Kantor Pusat Perumda Air Minum Tirta Sukapura berlatar pegunungan Tasikmalaya" fetchpriority="high" decoding="async" />
-            </picture>
+
+          <figure class="ss-company-visual__frame" data-hero-drag title="Geser dengan kursor untuk melihat foto lainnya">
+            <div class="ss-hero-slides" data-hero-track>
+              <?php foreach ($heroCompanySlides as $idx => $slide): ?>
+                <div class="ss-hero-slide" data-hero-slide="<?= $idx ?>">
+                  <?= renderPicture($slide['src'], $slide['alt'], [
+                      'width'         => 1280,
+                      'height'        => 848,
+                      'draggable'     => 'false',
+                      'fetchpriority' => $slide['eager'] ? 'high' : 'low',
+                      'loading'       => $slide['eager'] ? 'eager' : 'lazy',
+                      'decoding'      => 'async',
+                  ]) ?>
+                </div>
+              <?php endforeach; ?>
+            </div>
+
+            <!-- Minimal Progress Segmented Bars (Clickable / Hover-Scrub with Cursor, No Arrow Buttons) -->
+            <div class="ss-hero-bars" role="tablist" aria-label="Pilih foto showcase">
+              <?php foreach ($heroCompanySlides as $idx => $slide): ?>
+                <button
+                  type="button"
+                  class="ss-hero-bar<?= $idx === 0 ? ' is-active' : '' ?>"
+                  data-hero-dot="<?= $idx ?>"
+                  aria-label="Foto <?= $idx + 1 ?>: <?= e($slide['pill']) ?>"
+                  aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
+                ></button>
+              <?php endforeach; ?>
+            </div>
           </figure>
-          <span class="ss-company-visual__pill">Kantor Pusat &middot; Tasikmalaya</span>
+
+          <span class="ss-company-visual__pill" id="ss-hero-pill"><?= e($heroCompanySlides[0]['pill']) ?></span>
           <div class="ss-company-visual__badge">
             <?= renderPicture('assets/images/simpadu/pdam-tasikmalaya.webp', 'Lambang Perumda Tirta Sukapura', ['width' => 80, 'height' => 80, 'decoding' => 'async']) ?>
             <div>
@@ -139,7 +197,7 @@ $publicDigitalApps = [
 
         <!-- Tab 3: Infrastruktur & Reservoir Resmi -->
         <div class="ss-mosaic" data-stage-panel="infrastruktur" hidden>
-          <a class="ss-mosaic-card m-col-4" href="air-minum.php#distribusi">
+          <a class="ss-mosaic-card m-col-4" href="air-minum/sistem-distribusi">
             <div class="ss-mosaic-card__head"><span>RESERVOIR</span><span>RESMI</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
               <?= renderPicture('assets/images/web/banner-reservoir.webp', 'Menara reservoir resmi Perumda Air Minum Tirta Sukapura', ['width' => 1280, 'height' => 533, 'loading' => 'lazy', 'decoding' => 'async']) ?>
@@ -148,7 +206,7 @@ $publicDigitalApps = [
             <span class="ss-mosaic-card__meta">Distribusi ke 17 cabang</span>
           </a>
 
-          <a class="ss-mosaic-card m-col-4" href="air-minum.php#sumber-air">
+          <a class="ss-mosaic-card m-col-4" href="air-minum/sumber-air-baku">
             <div class="ss-mosaic-card__head"><span>MATA AIR</span><span>473 L/DTK</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
               <?= renderPicture('assets/images/web/spring-source-640.jpg', 'Aliran mata air pegunungan Tasikmalaya', ['width' => 640, 'height' => 357, 'loading' => 'lazy', 'decoding' => 'async']) ?>
@@ -157,7 +215,7 @@ $publicDigitalApps = [
             <span class="ss-mosaic-card__meta">Cipondok 367 L/dtk</span>
           </a>
 
-          <a class="ss-mosaic-card m-col-4" href="air-minum.php#kapasitas">
+          <a class="ss-mosaic-card m-col-4" href="air-minum/kapasitas-produksi">
             <div class="ss-mosaic-card__head"><span>IPA SUNGAI</span><span>40 L/DTK</span></div>
             <div class="ss-mosaic-card__pic" style="--ar: 16/10">
               <?= renderPicture('assets/images/web/hero-water-640.jpg', 'Bak instalasi pengolahan air bersih Tasikmalaya', ['width' => 640, 'height' => 357, 'loading' => 'lazy', 'decoding' => 'async']) ?>
@@ -177,7 +235,7 @@ $publicDigitalApps = [
 
       <!-- Centered Floating Pill Action -->
       <div class="ss-stage-cta">
-        <a class="ss-pill-play" href="tarif.php#simulasi">
+        <a class="ss-pill-play" href="tarif/tarif-air#simulasi">
           <span class="ss-pill-play__dot" aria-hidden="true">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
@@ -307,7 +365,7 @@ $publicDigitalApps = [
           <p>Isi data diri dan titik lokasi dari ponsel, atau datang ke loket cabang.</p>
           <div class="ss-card__foot">
             <span>KTP &amp; KK</span>
-            <a class="link" href="<?= e($officeInfo['simpel_url']) ?>" target="_blank" rel="noopener noreferrer">Daftar</a>
+            <a class="link" href="pelanggan/prosedur-sambungan-baru">Lihat prosedur</a>
           </div>
         </div>
 
@@ -320,7 +378,7 @@ $publicDigitalApps = [
           <p>Petugas memeriksa jarak pipa distribusi dan menerbitkan rincian biaya resmi.</p>
           <div class="ss-card__foot">
             <span>Tarif transparan</span>
-            <a class="link" href="tarif.php#biaya-sambar">Lihat biaya</a>
+            <a class="link" href="tarif/tarif-pemasangan-baru">Lihat biaya</a>
           </div>
         </div>
 

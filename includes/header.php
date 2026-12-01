@@ -8,6 +8,7 @@ enableFastHttpResponse();
 
 $baseUrl = getSiteBaseUrl();
 $activePage = $activePage ?? 'beranda';
+$activeSubSlug = $activeSubSlug ?? '';
 $isHomePage = ($activePage === 'beranda');
 $pageTitle = $pageTitle ?? ($officeInfo['name'] . ' · Air bersih Tasikmalaya');
 $pageDescription = $pageDescription ?? 'Perumda Air Minum Tirta Sukapura mengelola layanan air minum bersih dari 9 sumber air baku (513 L/detik) melalui 17 cabang pelayanan di Kabupaten dan Kota Tasikmalaya.';
@@ -53,9 +54,9 @@ $jsSrc   = assetVersion('assets/js/app.js');
 
   <link rel="canonical" href="<?= e($canonicalUrl) ?>" />
   <link rel="alternate" hreflang="id-ID" href="<?= e($canonicalUrl) ?>" />
-  <link rel="alternate" type="text/plain" title="LLMs Context" href="llms.txt" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="<?= e(appUrl('llms.txt')) ?>" />
+  <link rel="manifest" href="<?= e(appUrl('manifest.webmanifest')) ?>" />
+  <link rel="icon" type="image/x-icon" href="<?= e(appUrl('favicon.ico')) ?>" />
 
   <!-- OpenGraph & Social Cards -->
   <meta property="og:locale" content="id_ID" />
@@ -76,7 +77,7 @@ $jsSrc   = assetVersion('assets/js/app.js');
   <!-- Fast Resource Hints & Preloads -->
   <link rel="preload" href="<?= e($cssHref) ?>" as="style" />
   <?php if ($isHomePage): ?>
-    <link rel="preload" as="image" type="image/avif" imagesrcset="assets/images/web/company-hq-640.avif 640w, assets/images/web/company-hq.avif 1280w" imagesizes="(max-width: 960px) 100vw, 560px" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="<?= e(appUrl('assets/images/web/company-hq-640.avif')) ?> 640w, <?= e(appUrl('assets/images/web/company-hq.avif')) ?> 1280w" imagesizes="(max-width: 960px) 100vw, 560px" fetchpriority="high" />
   <?php endif; ?>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,7 +89,7 @@ $jsSrc   = assetVersion('assets/js/app.js');
 <!-- Liquid Glass Pill Navbar (Exact Official Structure of perumdaairminumtirtasukapura.com) -->
 <div class="ss-nav-wrap">
   <header class="ss-nav">
-    <a class="ss-brand" href="<?= $isHomePage ? '#top' : 'index.php' ?>" aria-label="<?= e($officeInfo['name']) ?>">
+    <a class="ss-brand" href="<?= e($isHomePage ? '#top' : appUrl('index.php')) ?>" aria-label="<?= e($officeInfo['name']) ?>">
       <?= renderPicture('assets/images/web/logo-perumda.png', $officeInfo['name'], ['width' => 150, 'height' => 24, 'decoding' => 'async']) ?>
     </a>
 
@@ -99,16 +100,17 @@ $jsSrc   = assetVersion('assets/js/app.js');
           $hasChildren = !empty($item['children']);
           $isExternal  = !empty($item['external']);
           $isActive    = ($activePage === $item['id']);
+          $itemHref    = appUrl($item['href']);
           ?>
           <?php if ($isExternal): ?>
             <div class="ss-nav-item ss-nav-item--dash">
-              <a class="ss-nav-cta" href="<?= e($item['href']) ?>" target="_blank" rel="noopener noreferrer"><?= e($item['label']) ?></a>
+              <a class="ss-nav-cta" href="<?= e($itemHref) ?>" target="_blank" rel="noopener noreferrer"><?= e($item['label']) ?></a>
             </div>
           <?php else: ?>
             <div class="ss-nav-item">
               <a
                 class="ss-nav-link"
-                href="<?= e($item['href']) ?>"
+                href="<?= e($itemHref) ?>"
                 <?= $isActive ? ' aria-current="page"' : '' ?>
                 <?= $hasChildren ? ' aria-haspopup="true"' : '' ?>
               >
@@ -120,7 +122,8 @@ $jsSrc   = assetVersion('assets/js/app.js');
               <?php if ($hasChildren): ?>
                 <div class="ss-dropdown<?= count($item['children']) > 6 ? ' ss-dropdown--two' : '' ?>">
                   <?php foreach ($item['children'] as $child): ?>
-                    <a href="<?= e($child['href']) ?>">
+                    <?php $isSubActive = ($activeSubSlug !== '' && ($child['slug'] ?? '') === $activeSubSlug); ?>
+                    <a href="<?= e(appUrl($child['href'])) ?>"<?= $isSubActive ? ' class="is-sub-active" aria-current="page"' : '' ?>>
                       <?= e($child['label']) ?>
                       <?php if (!empty($child['desc'])): ?>
                         <span><?= e($child['desc']) ?></span>
@@ -146,17 +149,18 @@ $jsSrc   = assetVersion('assets/js/app.js');
 <!-- Mobile Liquid Glass Drawer (Full Official Menu Parity) -->
 <nav id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Menu seluler" hidden>
   <?php foreach ($navMenus as $item): ?>
+    <?php $itemHref = appUrl($item['href']); ?>
     <?php if (!empty($item['external'])): ?>
-      <a class="ss-drawer-cta" href="<?= e($item['href']) ?>" target="_blank" rel="noopener noreferrer"><?= e($item['label']) ?></a>
+      <a class="ss-drawer-cta" href="<?= e($itemHref) ?>" target="_blank" rel="noopener noreferrer"><?= e($item['label']) ?></a>
     <?php elseif (empty($item['children'])): ?>
-      <a href="<?= e($item['href']) ?>"><?= e($item['label']) ?></a>
+      <a href="<?= e($itemHref) ?>"><?= e($item['label']) ?></a>
     <?php else: ?>
       <details class="ss-drawer-group">
         <summary><?= e($item['label']) ?></summary>
         <div class="ss-drawer-sub">
-          <a href="<?= e($item['href']) ?>">Lihat semua <?= e($item['label']) ?></a>
+          <a href="<?= e($itemHref) ?>">Lihat semua <?= e($item['label']) ?></a>
           <?php foreach ($item['children'] as $child): ?>
-            <a href="<?= e($child['href']) ?>"><?= e($child['label']) ?></a>
+            <a href="<?= e(appUrl($child['href'])) ?>"><?= e($child['label']) ?></a>
           <?php endforeach; ?>
         </div>
       </details>

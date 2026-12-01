@@ -48,7 +48,7 @@ $albums = array_values(array_unique(array_column($galleryPhotos, 'album')));
           <article data-filter-item="gallery" data-filter-cat="<?= e($photo['album']) ?>" class="span-4">
             <button
               type="button"
-              data-lightbox="<?= e($photo['image']) ?>"
+              data-lightbox="<?= e(appUrl($photo['image'])) ?>"
               data-caption="<?= e($photo['title'] . ' — ' . $photo['caption']) ?>"
               class="tile"
               style="width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;"

@@ -20,11 +20,33 @@ function formatIndonesianDate(string $isoDate): string
     return "{$day} {$month} {$year}";
 }
 
-function repoFetchNews(array $fallback): array
+function mapNewsRow(array $row): array
+{
+    $keyPoints = json_decode((string) ($row['key_points_json'] ?? '[]'), true);
+    $sections = json_decode((string) ($row['sections_json'] ?? '[]'), true);
+
+    return [
+        'slug'          => (string) $row['slug'],
+        'title'         => (string) $row['title'],
+        'category'      => (string) $row['category'],
+        'date_display'  => formatIndonesianDate((string) $row['published_iso']),
+        'published_iso' => (string) $row['published_iso'],
+        'read_time'     => (string) $row['read_time'],
+        'author'        => (string) $row['author'],
+        'image'         => (string) $row['image'],
+        'fallback_img'  => (string) $row['fallback_img'],
+        'excerpt'       => (string) $row['excerpt'],
+        'key_points'    => is_array($keyPoints) ? $keyPoints : [],
+        'sections'      => is_array($sections) ? $sections : [],
+        'source_url'    => (string) ($row['source_url'] ?? ''),
+    ];
+}
+
+function repoFetchNews(array $fallback, int $limit = 0): array
 {
     $pdo = getDb();
     if (!$pdo) {
-        return $fallback;
+        return $limit > 0 ? array_slice($fallback, 0, $limit) : $fallback;
     }
 
     try {
@@ -48,34 +70,58 @@ function repoFetchNews(array $fallback): array
             WHERE n.status = 'published'
             ORDER BY n.published_at DESC, n.id DESC
         ";
+        if ($limit > 0) {
+            $sql .= " LIMIT " . (int) $limit;
+        }
         $rows = $pdo->query($sql)->fetchAll();
         if (empty($rows)) {
-            return $fallback;
+            return $limit > 0 ? array_slice($fallback, 0, $limit) : $fallback;
         }
 
-        return array_map(static function (array $row): array {
-            $keyPoints = json_decode((string) ($row['key_points_json'] ?? '[]'), true);
-            $sections = json_decode((string) ($row['sections_json'] ?? '[]'), true);
-
-            return [
-                'slug'          => (string) $row['slug'],
-                'title'         => (string) $row['title'],
-                'category'      => (string) $row['category'],
-                'date_display'  => formatIndonesianDate((string) $row['published_iso']),
-                'published_iso' => (string) $row['published_iso'],
-                'read_time'     => (string) $row['read_time'],
-                'author'        => (string) $row['author'],
-                'image'         => (string) $row['image'],
-                'fallback_img'  => (string) $row['fallback_img'],
-                'excerpt'       => (string) $row['excerpt'],
-                'key_points'    => is_array($keyPoints) ? $keyPoints : [],
-                'sections'      => is_array($sections) ? $sections : [],
-                'source_url'    => (string) ($row['source_url'] ?? ''),
-            ];
-        }, $rows);
+        return array_map('mapNewsRow', $rows);
     } catch (Throwable $e) {
-        return $fallback;
+        return $limit > 0 ? array_slice($fallback, 0, $limit) : $fallback;
     }
+}
+
+function repoFetchNewsBySlug(string $slug, array $fallback): ?array
+{
+    if ($slug !== '') {
+        $pdo = getDb();
+        if ($pdo) {
+            try {
+                $stmt = $pdo->prepare("
+                    SELECT
+                        n.slug,
+                        n.title,
+                        c.name AS category,
+                        n.published_at AS published_iso,
+                        n.read_time,
+                        u.name AS author,
+                        n.image_url AS image,
+                        n.fallback_image AS fallback_img,
+                        n.excerpt,
+                        n.key_points_json,
+                        n.sections_json,
+                        n.source_url
+                    FROM news n
+                    INNER JOIN news_categories c ON c.id = n.category_id
+                    INNER JOIN users u ON u.id = n.author_id
+                    WHERE n.slug = :slug AND n.status = 'published'
+                    LIMIT 1
+                ");
+                $stmt->execute([':slug' => $slug]);
+                $row = $stmt->fetch();
+                if ($row) {
+                    return mapNewsRow($row);
+                }
+            } catch (Throwable $e) {
+                // fallback ke array statis
+            }
+        }
+    }
+
+    return findNewsBySlug($slug, $fallback);
 }
 
 function repoFetchBranches(array $fallback): array

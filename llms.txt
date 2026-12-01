@@ -29,15 +29,15 @@
 - **Bagaimana cara cek tagihan PDAM Tirta Sukapura?** Buka portal Cek Tagihan Air di http://asindotama.com/layanantirtasukapura/ dan masukkan nomor sambungan pelanggan.
 - **Bagaimana cara daftar pasang baru PDAM Tasikmalaya?** Daftar online lewat SIMPEL di https://simpel.app-tirtasukapura.com/panel/public-page/pendaftaran atau datang ke cabang membawa fotokopi KTP dan Kartu Keluarga.
 - **Ke mana melapor pipa bocor atau air tidak mengalir?** Buat tiket di http://app-tirtasukapura.com/pengaduan/ticketOnline atau hubungi Call Center 24 jam +62 821-2910-2345.
-- **Bagaimana menghitung perkiraan tagihan bulanan?** Gunakan simulasi Tarif Air 2025 interaktif di /tarif.php#simulasi.
+- **Bagaimana menghitung perkiraan tagihan bulanan?** Gunakan simulasi Tarif Air 2025 interaktif di /tarif/tarif-air#simulasi.
 
-## Portal Halaman Utama
+## Portal Halaman Utama & Sub-Halaman Dedikasi
 - [Beranda](index.php)
 - [Berita & Panduan](berita.php)
-- [Profil Perusahaan](profil.php)
-- [Air Minum & Sumber Air](air-minum.php)
-- [Pelanggan & Prosedur](layanan.php)
-- [Tarif Air 2025 & Mitra Pembayaran](tarif.php)
+- [Profil Perusahaan (8 Halaman)](profil.php): `/profil/sejarah-singkat`, `/profil/visi-dan-misi`, `/profil/direktur`, `/profil/dewan-pengawas`, `/profil/struktur-organisasi`, `/profil/kepegawaian`, `/profil/program-kerja`, `/profil/filosofi-logo`
+- [Air Minum & Sumber Air (5 Halaman)](air-minum.php): `/air-minum/sumber-air-baku`, `/air-minum/kapasitas-produksi`, `/air-minum/sistem-distribusi`, `/air-minum/cakupan-pelayanan`, `/air-minum/laporan-keuangan`
+- [Pelanggan & Prosedur (5 Halaman)](layanan.php): `/pelanggan/prosedur-sambungan-baru`, `/pelanggan/prosedur-bukaan-kembali`, `/pelanggan/prosedur-penutupan-sambungan`, `/pelanggan/prosedur-pembayaran-rekening-air`, `/pelanggan/prosedur-balik-nama`
+- [Tarif Air 2025 & Mitra Pembayaran (4 Halaman)](tarif.php): `/tarif/klasifikasi-pelanggan`, `/tarif/tarif-air`, `/tarif/tarif-pemasangan-baru`, `/tarif/mitra-pembayaran`
 - [Galeri Foto](galeri.php)
 - [Kontak & 17 Cabang](kontak.php)
 - [Cek Tagihan Online](http://asindotama.com/layanantirtasukapura/)

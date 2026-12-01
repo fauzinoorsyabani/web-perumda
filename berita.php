@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
+$newsItems = repoFetchNews($newsItems);
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'berita';

@@ -1,26 +1,16 @@
 <?php
 declare(strict_types=1);
 
+define('PERUMDA_SKIP_DB_LOAD', true);
 require_once __DIR__ . '/config/data.php';
 require_once __DIR__ . '/config/seo.php';
+require_once __DIR__ . '/config/pages_registry.php';
 
 $baseUrl = getSiteBaseUrl();
 $activePage = 'layanan';
 $pageTitle = 'Layanan Online & 5 Prosedur Pelanggan Resmi | ' . $officeInfo['name'];
-$pageDescription = 'Akses 6 layanan digital pelanggan serta 5 prosedur resmi Perumda Tirta Sukapura: Sambungan Baru, Bukaan Kembali, Penutupan Sambungan, Pembayaran Rekening, dan Balik Nama.';
+$pageDescription = 'Akses 6 layanan digital pelanggan serta 5 halaman khusus prosedur resmi Perumda Tirta Sukapura: Sambungan Baru, Bukaan Kembali, Penutupan Sambungan, Pembayaran Rekening, dan Balik Nama.';
 $canonicalPath = '/layanan.php';
-
-$howToSchema = [
-    '@type'       => 'HowTo',
-    'name'        => 'Cara Daftar Sambungan Baru Perumda Air Minum Tirta Sukapura',
-    'description' => 'Tahapan pendaftaran sambungan air minum baru di Kabupaten dan Kota Tasikmalaya.',
-    'step'        => [
-        ['@type' => 'HowToStep', 'name' => 'Daftar lewat SIMPEL', 'text' => 'Isi formulir online melalui portal SIMPEL atau datang ke kantor cabang wilayah Anda.'],
-        ['@type' => 'HowToStep', 'name' => 'Siapkan dokumen', 'text' => 'Siapkan fotokopi KTP, Kartu Keluarga, dan alamat lengkap titik rumah.'],
-        ['@type' => 'HowToStep', 'name' => 'Survei jaringan dan RAB', 'text' => 'Petugas mensurvei jarak pipa distribusi dan menerbitkan rincian biaya pemasangan (RAB).'],
-        ['@type' => 'HowToStep', 'name' => 'Pembayaran dan pemasangan', 'text' => 'Setelah biaya sambungan dibayar, petugas menjadwalkan pemasangan meter air.'],
-    ],
-];
 
 $extraSchemas = [
     buildBreadcrumbSchema([
@@ -28,8 +18,12 @@ $extraSchemas = [
         ['name' => 'Pelanggan & Prosedur', 'url' => '/layanan.php'],
     ], $baseUrl),
     buildFaqSchema($faqs),
-    $howToSchema,
 ];
+
+$pelangganPages = array_values(array_filter(
+    $subPagesRegistry,
+    static fn(array $p): bool => $p['group'] === 'pelanggan'
+));
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -38,18 +32,17 @@ require_once __DIR__ . '/includes/header.php';
   <section class="inner-hero" aria-labelledby="layanan-page-h">
     <div class="wrap">
       <nav aria-label="Breadcrumb" class="breadcrumb">
-        <a href="index.php">Beranda</a>
+        <a href="<?= e(appUrl('index.php')) ?>">Beranda</a>
         <span>/</span>
-        <span>Layanan</span>
+        <span>Pelanggan</span>
       </nav>
       <h1 id="layanan-page-h" class="inner-hero__title">Layanan online dan lima prosedur pelanggan</h1>
-      <p class="inner-hero__lead">Tautan portal layanan 24 jam beserta poster alur resmi sambungan baru, bukaan kembali, penutupan, pembayaran rekening, dan balik nama.</p>
+      <p class="inner-hero__lead">Akses cepat 6 portal digital 24 jam beserta tautan ke halaman detail masing-masing dari 5 prosedur pelayanan resmi.</p>
       <div class="anchor-strip">
         <a class="anchor-chip" href="#portal">Portal online</a>
-        <?php foreach ($officialProcedures as $proc): ?>
-          <a class="anchor-chip" href="#<?= e($proc['id']) ?>"><?= e(str_replace('Prosedur ', '', $proc['title'])) ?></a>
+        <?php foreach ($pelangganPages as $item): ?>
+          <a class="anchor-chip" href="<?= e(appUrl($item['group'] . '/' . $item['slug'])) ?>"><?= e($item['nav_label']) ?></a>
         <?php endforeach; ?>
-        <a class="anchor-chip" href="#faq-lengkap">Pertanyaan umum</a>
       </div>
     </div>
   </section>
@@ -62,7 +55,7 @@ require_once __DIR__ . '/includes/header.php';
           <h2 id="portal-h">Portal layanan online</h2>
           <p>Enam kanal digital aktif untuk pengecekan tagihan, pengajuan pasang baru, dan pelaporan gangguan.</p>
         </div>
-        <a class="link" href="tarif.php">Lihat tarif air 2025 dan simulasi</a>
+        <a class="link" href="<?= e(appUrl('tarif/tarif-air')) ?>">Lihat tarif air 2025 dan simulasi</a>
       </div>
 
       <div class="grid">
@@ -89,47 +82,27 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <!-- 5 Prosedur Resmi dengan Infografis -->
+  <!-- 5 Prosedur Resmi Terpisah -->
   <section id="prosedur" class="section section--flow ground-surface" aria-labelledby="prosedur-h">
     <div class="wrap stack-7">
       <div class="section-head">
         <h2 id="prosedur-h">Lima prosedur pelayanan resmi</h2>
-        <p>Pilih gambar infografis untuk memperbesar dan membaca rincian persyaratan lengkap.</p>
+        <p>Pilih prosedur yang Anda perlukan untuk membaca langkah terstruktur, syarat berkas, dan infografis resmi.</p>
       </div>
 
-      <div class="stack-7">
-        <?php foreach ($officialProcedures as $idx => $proc): ?>
-          <div id="<?= e($proc['id']) ?>" class="grid grid--top">
-            <div class="span-5 stack-4">
-              <p class="t-label muted">Prosedur 0<?= $idx + 1 ?></p>
-              <h3><?= e($proc['title']) ?></h3>
-              <p class="measure"><?= e($proc['summary']) ?></p>
-              <div class="btn-row">
-                <a
-                  class="btn btn--primary"
-                  href="<?= e($proc['cta_url']) ?>"
-                  <?= str_starts_with($proc['cta_url'], 'http') ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
-                ><?= e($proc['cta']) ?></a>
-                <button
-                  type="button"
-                  class="btn btn--secondary"
-                  data-lightbox="<?= e($proc['image']) ?>"
-                  data-caption="<?= e($proc['title']) ?> — Perumda Air Minum Tirta Sukapura"
-                >Perbesar infografis</button>
+      <div class="grid">
+        <?php foreach ($pelangganPages as $idx => $item): ?>
+          <article class="span-4">
+            <a class="card hub-card" href="<?= e(appUrl($item['group'] . '/' . $item['slug'])) ?>">
+              <div class="tile__media tile--wide">
+                <?= renderPicture($item['hero_image'], $item['hero_alt'], ['loading' => 'lazy', 'decoding' => 'async']) ?>
               </div>
-            </div>
-            <div class="span-6 start-7">
-              <button
-                type="button"
-                class="doc-trigger"
-                data-lightbox="<?= e(str_replace('.webp', '.avif', $proc['image'])) ?>"
-                data-caption="<?= e($proc['title']) ?> — Perumda Air Minum Tirta Sukapura"
-                aria-label="Perbesar infografis <?= e($proc['title']) ?>"
-              >
-                <?= renderPicture($proc['image'], $proc['title'], ['loading' => 'lazy', 'decoding' => 'async']) ?>
-              </button>
-            </div>
-          </div>
+              <p class="t-label muted">Prosedur 0<?= $idx + 1 ?></p>
+              <h3><?= e($item['nav_label']) ?></h3>
+              <p class="t-small muted"><?= e($item['lead']) ?></p>
+              <span class="link">Baca prosedur lengkap &rarr;</span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
@@ -137,7 +110,7 @@ require_once __DIR__ . '/includes/header.php';
 
   <?php require __DIR__ . '/includes/partner-marquee.php'; ?>
 
-  <!-- FAQ Lengkap (Terbuka Penuh — Zero Accordion) -->
+  <!-- FAQ Ringkas -->
   <section id="faq-lengkap" class="section section--flow" aria-labelledby="faq-lengkap-h">
     <div class="wrap grid grid--top">
       <div class="span-4">
