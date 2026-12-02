@@ -16,6 +16,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1a. Nav Pill Active State: hilangkan border bulat default di Beranda, munculkan saat diklik
+  const homeNavLink = document.querySelector('.ss-nav-link--home');
+  if (homeNavLink) {
+    try {
+      if (sessionStorage.getItem('ts_home_clicked') === '1') {
+        sessionStorage.removeItem('ts_home_clicked');
+        if (homeNavLink.getAttribute('aria-current') === 'page') {
+          homeNavLink.classList.add('is-clicked');
+        }
+      }
+      homeNavLink.addEventListener('click', () => {
+        homeNavLink.classList.add('is-clicked');
+        sessionStorage.setItem('ts_home_clicked', '1');
+      });
+    } catch {}
+  }
+
   // 1b. Main Page Hero Company Visual Carousel (Auto-Advance + Cursor Drag/Scrub, No Arrows)
   const heroCarousel = document.getElementById('ss-hero-carousel');
   if (heroCarousel) {

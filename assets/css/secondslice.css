@@ -202,7 +202,9 @@ ul, ol { padding: 0; list-style: none; }
   transition: color 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 .ss-nav-link:hover,
-.ss-nav-link[aria-current="page"],
+.ss-nav-link:focus-visible,
+.ss-nav-link.is-clicked,
+.ss-nav-link[aria-current="page"]:not(.ss-nav-link--home),
 .ss-nav-item:hover > .ss-nav-link {
   color: var(--brand-navy);
   background: rgba(255, 255, 255, 0.68);

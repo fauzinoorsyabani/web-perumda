@@ -109,7 +109,7 @@ $jsSrc   = assetVersion('assets/js/app.js');
           <?php else: ?>
             <div class="ss-nav-item">
               <a
-                class="ss-nav-link"
+                class="ss-nav-link<?= $item['id'] === 'beranda' ? ' ss-nav-link--home' : '' ?>"
                 href="<?= e($itemHref) ?>"
                 <?= $isActive ? ' aria-current="page"' : '' ?>
                 <?= $hasChildren ? ' aria-haspopup="true"' : '' ?>

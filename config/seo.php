@@ -53,10 +53,15 @@ function getSiteBaseUrl(): string
 
 function assetVersion(string $relativePath): string
 {
+    static $hashCache = [];
     $clean = ltrim($relativePath, '/');
+    if (isset($hashCache[$clean])) {
+        return $hashCache[$clean];
+    }
     $full = __DIR__ . '/../' . $clean;
-    $ver = is_file($full) ? (string) @filemtime($full) : '1';
-    return appUrl($clean) . '?v=' . $ver;
+    $hash = is_file($full) ? @md5_file($full) : false;
+    $ver = is_string($hash) && $hash !== '' ? substr($hash, 0, 12) : '1';
+    return $hashCache[$clean] = appUrl($clean) . '?v=' . $ver;
 }
 
 /**
