@@ -450,24 +450,15 @@ ul, ol { padding: 0; list-style: none; }
   gap: 16px;
 }
 .ss-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: inline-block;
   width: fit-content;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: var(--acc-soft);
-  color: var(--brand-navy);
-  font-size: 13.5px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--acc);
+  font-size: 14.5px;
   font-weight: 600;
-}
-.ss-kicker::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--brand-cyan);
-  box-shadow: 0 0 0 3px rgba(0, 175, 225, 0.25);
+  letter-spacing: 0.01em;
 }
 .ss-hero h1 {
   font-size: clamp(42px, 4.8vw, 68px);
